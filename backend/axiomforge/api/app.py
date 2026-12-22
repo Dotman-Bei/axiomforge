@@ -16,6 +16,7 @@ from axiomforge.api.dag_runner import DagRunner, EventBroker, FaultConfig
 from axiomforge.api.db import AxiomDatabase
 from axiomforge.api.llm_router import ByokConfig, LLMRouter, sanitize_error_message
 from axiomforge.api.rate_limit import DualBucketRateLimiter, resolve_client_ip
+from axiomforge.api.static_spa import mount_spa
 from axiomforge.api.schemas import (
     AblationCaseInput,
     AblationCaseResultDTO,
@@ -504,4 +505,5 @@ def create_app(
             ),
         )
 
+    mount_spa(app, cfg.frontend_dist)
     return app
