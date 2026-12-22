@@ -4,7 +4,7 @@
 - **Event:** Zyrelyx Global AI Hackathon
 - **Project:** **AxiomForge** — Neuro-symbolic multi-agent policy compiler, Z3 formal contradiction prover, and proof-carrying decision API
 - **Portal:** https://zyrelyx-global-ai-hackathon.devpost.com/
-- **Hard Deadline:** December 31, 2026 @ 4:15PM GMT+1 (`10:15am EST` / `15:15 UTC`) — **~8d 19h remaining** (as of 2026-12-22 21:21 GMT+1)
+- **Hard Deadline:** December 31, 2026 @ 4:15PM GMT+1 (`10:15am EST` / `15:15 UTC`) — **~8d 18h remaining** (as of 2026-12-22 22:13 GMT+1)
 - **Judging (async):** January 1 @ 4:30AM – January 8 @ 12:30PM GMT+1 · **Winners:** January 9 @ 4:30AM GMT+1
 - **Prize Structure (VERIFIED VERBATIM — CRITICAL):**
   - Badges say `$15,000 in cash` (`$7,000 / $5,000 / $3,000`), **but verbatim footnote confirms awards are Adaption Labs platform credits/licenses, NOT withdrawable cash** (`*Allocated as live enterprise infrastructure keys, API credits, and active licenses...`).
@@ -17,66 +17,41 @@
   - `25%` Innovation & Originality
   - `25%` Real-World Utility & Scalability *(duplicated twice in live Devpost DOM; raw sum 125%)*
   - `15%` Execution & Demo Clarity
-- **Judges:** Carmen Ragg (Associate Partner, McKinsey & Company), Sai Santhosh (AI Product Manager & Researcher), Kobi Tioro (AI Product Leader)
-- **Mandatory Deliverables:**
-  - Live deployed URL (single-origin Docker on Render/Fly.io — must work in **incognito/private window** with no auth wall or CORS errors)
-  - **Public** GitHub/GitLab repo + working `README.md` + third-party disclosures
-  - **YouTube or Vimeo** walkthrough video (`Public` or `Unlisted`, **2–4 minutes**)
-  - Architecture & setup write-up on Devpost
+- **Mandatory Deliverables:** Live incognito-tested URL (no auth wall / CORS errors) · **Public** GitHub repo + working `README.md` + third-party disclosures · **2–4 min** YouTube/Vimeo video (`Public`/`Unlisted`) · Devpost architecture/setup write-up.
 
 ## Canonical Repo
-- **Repo:** `Dotman-Bei/axiomforge` *(private — must flip **public** at Step 3 before deadline)*
+- **Repo:** `Dotman-Bei/axiomforge` *(private — must flip **public** at Step 3 closing before deadline)*
 - **URL:** https://github.com/Dotman-Bei/axiomforge
-- **Local Path:** `c:\Users\bamig\Documents\VIBE CODE\Heisbei Builds\zyrelyx-global-ai-hackathon-2026` *(folder retains original name; `origin` points to `Dotman-Bei/axiomforge.git`)*
-- **Winning Brief:** [docs/idea-forge/2026-12-22-axiomforge-brief.md](../idea-forge/2026-12-22-axiomforge-brief.md) (`fde6e9c`)
-- **Design Spec:** [docs/build/specs/2026-12-22-axiomforge-design.md](../build/specs/2026-12-22-axiomforge-design.md) (`891a745`)
-- **Visual Reference:** [docs/design/frontend-reference.md](../design/frontend-reference.md) (`50c5716` — **Oxide Computer Company**, dark systems-engineering telemetry console; 6 screenshots archived in `docs/design/ref/`)
-- **Task DAG Manifest:** [docs/build/manifest.json](../build/manifest.json) (`50c5716` — **29 tasks, 0 warnings**; `engine`:7, `agents-api`:6, `frontend-data`:5, `frontend-ui`:6, `deploy-and-docs`:5; `human_gate: true` on `deploy-and-docs:5`)
-- **Submission Draft:** [docs/gates/submission-draft.md](../gates/submission-draft.md) (`3fadfe0`)
+- **Local Path:** `c:\Users\bamig\Documents\VIBE CODE\Heisbei Builds\zyrelyx-global-ai-hackathon-2026`
+- **HEAD:** `6d605c0` (22/29 tasks complete, zero retries, clean working tree)
 
-## Tollgate Report & Verdicts
-- **Report:** [docs/tollgate/2026-12-22-tollgate.md](../tollgate/2026-12-22-tollgate.md) (`3fadfe0` — `## Stack Requirements` appended)
-- **All Steps `0a–3`: CLEAR**
-  - Row 5 (`browser` / Chrome DevTools MCP): **PASS** (session-scoped — re-verify in Steps `2.5` & `3`)
-  - Row 18 (`profile=gemini`): **PASS** (live probes passed: `Neon Low`, `Carbon Low`, `Helium Low` -> `OK`)
-  - Stack Requirements: host runtimes verified (`python >= 3.12`, `uv >= 0.4`, `node >= 22`, `npm >= 10`, Docker cloud-build-only); Python packages probed by `orchestrator` after `engine:1` creates `backend/pyproject.toml`
-  - Row 20 (Recorder Chromium): deferred until Step `2.5` scaffold
-  - Row 13 (Upload account): deferred until Step `2.5` `UPLOAD` consent
-  - **Row 18 Warning:** Claude 5.5 models absent from live enum — keep `profile=gemini`
-
-## Routing Profile
-- **Profile:** `gemini` (confirmed live on this account; zero fallbacks)
-- **Guide Seat Active Model:** `Gemini Helium (High)`
-- **Step `0a`:** `Gemini Neon (High)` (`top` / `high`)
-- **Step `0`:** `Gemini Neon (Extra)` (`top` / `max`)
-- **Step `1`:** `Gemini Neon (Extra)` (`top` / `xhigh`) + 5 `plan-reviewer` passes (`Gemini Carbon (High)`)
-- **Step `1.5`:** `Gemini Neon (High)` (`top` / `high`) + `plan-reviewer` approved
-
-## Goal, Strategy & Calendar-Fit Decisions
-- **Goal:** Ship AxiomForge as a production MVP and win Zyrelyx Global AI Hackathon.
-- **Step `2` Orchestrator Settings Recommendation:**
-  - **`REVIEW MODE: autonomous`** (recommended — 29 validated TDD tasks with independent gate re-runs, scope checks, diff review, and `human_gate: true` on `deploy-and-docs:5`; switch to `checkpoint` only if you want to approve every diff manually).
-  - **`PARALLELISM: sequential`** (safest default on Windows single repo — zero worktree/merge churn).
-  - **`ROUTING: profile=gemini`** (live probes all PASS).
-- **Parallel Opportunity:** Step `3a` (`preflight` `/gate-concierge`) is **not yet run** — run in parallel during Step `2` to prepare `GEMINI_API_KEY`, `GROQ_API_KEY`, and Render/Fly.io account readiness ahead of `deploy-and-docs:5`.
-- **Calendar Fit Call:** **ON TRACK** (~8d 19h remaining — ahead of schedule, entering Step `2` on Day 1!).
+## Build Progress (Step 2 — 22/29 Green @ `6d605c0`)
+- **`engine:1..7`:** **DONE** (7/7 — `z3 4.16.0`, typed IR, validator, compiler, verifier, evaluator, presets)
+- **`agents-api:1..6`:** **DONE** (6/6 — SQLite WAL, multi-provider router, 4 agents, DAG runner, rate limit, FastAPI app)
+- **`frontend-data:1..5`:** **DONE** (5/5 — typed API, client, lib, BYOK+SSE stream, hooks; `verify`: 5 files / 10 passed, `tsc --noEmit` exit 0)
+- **`deploy-and-docs:1..4`:** **DONE** (4/4 — SPA mount, Dockerfile/Render/Fly blueprints, `smoke_e2e.py`, R5-agent-ai `README.md` PASS)
+- **Aggregate CI:** Backend `37 passed in 2.49s` · Frontend data `10 passed in 3.61s` · `profile=gemini` zero fallbacks / zero retries
+- **`frontend-ui:1..6`:** **PAUSED — 1-task `plan-bug` in `frontend-ui:1`** (`vitest:css-empty-post` stubs `../tokens.css?raw` to `""` when `frontend/vitest.config.ts` lacks `test.css: true`; confirmed only Task 1 uses `?raw`, and Task 6's `node:fs` is in `.mjs` files excluded from `tsconfig.json`)
+- **`deploy-and-docs:5`:** **PENDING (`human_gate: true`, `gate_profile: "deploy"`)** — live Render/Fly.io deploy + incognito `smoke_e2e.py`
 
 ## Step Status
 | Step | Skill | Recommended Model | Status | Baton |
 |---|---|---|---|---|
-| `0a` | `resource-extractor` | `Gemini Neon (High)` (`top`/`high`) | **DONE** (`13ea126`, verified) | `docs/resources/2026-12-22-zyrelyx-global-ai-hackathon/` + tollgate |
-| `0` | `idea-forge` | `Gemini Neon (Extra)` (`top`/`max`) | **DONE** (`fde6e9c`, renamed `7cd8e03`, verified) | `docs/idea-forge/2026-12-22-axiomforge-brief.md` |
-| `1` | `architect` | `Gemini Neon (Extra)` (`top`/`xhigh`) | **DONE** (`891a745`, `3fadfe0`, verified) | `docs/build/{specs,plans,manifest.json}` + `submission-draft.md` + Stack rows |
-| `1.5` | `frontend-taste` | `Gemini Neon (High)` (`top`/`high`) | **DONE** (`50c5716`, verified: 29 tasks, 0 warnings) | `docs/design/frontend-reference.md` + `docs/design/ref/` + `frontend-ui` plan + history |
-| `2` | `orchestrator` | `Gemini Neon (High)` (`top`/`high`) | **NEXT (green-lit, kickoff ready)** | Scoped task commits on `main` (28 auto + `deploy-and-docs:5` paused for human gate) |
-| `3a` | `gate-concierge` (`preflight`) | `Gemini Carbon (High)` (`standard`/`high`) | **RECOMMENDED IN PARALLEL** | `docs/gates/*-gate-ledger.md` (`GEMINI_API_KEY`, `GROQ_API_KEY`, Render/Fly.io) |
-| `2.5` | `demo-studio` | `Gemini Carbon (High)` (`standard`/`high`) | Pending (after Step `2` green) | `docs/demo/*-demo-script.md` + 2–4 min YouTube/Vimeo URL |
-| `3b` | `gate-concierge` (`closing`) | `Gemini Neon (High)` (`top`/`high`) | Pending (after Step `2.5`) | Deploy + public repo flip + incognito check + Devpost submit |
+| `0a` | `resource-extractor` | `Gemini Neon (High)` | **DONE** (`13ea126`) | Resource pack + tollgate |
+| `0` | `idea-forge` | `Gemini Neon (Extra)` | **DONE** (`fde6e9c`, renamed `7cd8e03`) | `2026-12-22-axiomforge-brief.md` |
+| `1` | `architect` | `Gemini Neon (Extra)` | **DONE** (`891a745`, `3fadfe0`) | Spec, 4 plans, manifest, submission draft, Stack rows |
+| `1.5` | `frontend-taste` | `Gemini Neon (High)` | **DONE** (`50c5716`) | Oxide ref + `frontend-ui` plan + history |
+| `2a` | `orchestrator` (Wave 1) | `Gemini Neon (High)` | **22/29 DONE** (`6d605c0`) | Backend + frontend-data + packaging/docs complete; paused on `frontend-ui:1` plan-bug |
+| `1b` | `architect` (1-task fix) | `Gemini Neon (High)` (`top`/`high`) | **NEXT (kickoff ready)** | Patch `frontend-ui:1` (`css: true` in `frontend/vitest.config.ts`) + regenerate `manifest.json` |
+| `2b` | `orchestrator` (resume) | `Gemini Neon (High)` (`top`/`high`) | Pending (after `1b`) | Execute `frontend-ui:1..6` (pause at `deploy-and-docs:5`) |
+| `3a` | `gate-concierge` (`preflight`) | `Gemini Carbon (High)` | **READY IN PARALLEL** | `GEMINI_API_KEY`, `GROQ_API_KEY`, Render/Fly.io readiness |
+| `2.5` | `demo-studio` | `Gemini Carbon (High)` | Pending (after `2b` + live URL) | `docs/demo/*-demo-script.md` + 2–4 min YouTube/Vimeo URL |
+| `3b` | `gate-concierge` (`closing`) | `Gemini Neon (High)` | Pending (after `2.5`) | Deploy + public repo flip + incognito check + Devpost submit |
 
 ## Single Next Action
-Launch **Step `2` (`/orchestrator`)** in a fresh Antigravity session (`Gemini Neon (High)`, `top` / `high`, `REVIEW MODE: autonomous`, `PARALLELISM: sequential`, `ROUTING: profile=gemini`). Optionally run **Step `3a` (`preflight` `/gate-concierge`)** in parallel (`Gemini Carbon (High)`).
+Run a **1-task `/architect` plan-bug fix** (`Gemini Neon (High)`, `top` / `high`) to add `Modify: frontend/vitest.config.ts` (`css: true`) to `frontend-ui:1` and re-validate `docs/build/manifest.json`, then resume `/orchestrator` for `frontend-ui:1..6`.
 
 ## Open Blockers / Reminders
-- **Eligibility confirmation:** Confirm **Students only** + not in excluded jurisdictions (`Brazil, Crimea, Cuba, Iran, North Korea, Quebec, Russia`), or email `zyrelyx@gmail.com`.
-- **Prize reality:** Adaption Labs platform credits (`$1,750 / $1,250 / $750` per team member; solo max 1/4 of headline), not withdrawable cash.
-- **Step `2` pause expectation:** `orchestrator` will automatically execute tasks 1–28 and **pause on `deploy-and-docs:5` (`human_gate: true`)** — hand deployment to Step `3` closing with your keys & hosting account ready from preflight.
+- **Plan bug:** `frontend-ui:1` (`docs/build/plans/2026-12-22-frontend-ui.md`) missing `frontend/vitest.config.ts` (`test.css: true`).
+- **Pre-deploy reminder:** Run Step `3a` (`preflight` `/gate-concierge`) in parallel if you haven't set up `GEMINI_API_KEY`, `GROQ_API_KEY`, and Render/Fly.io yet.
+- **Eligibility & Prize reminders:** Students-only sidebar vs `/rules` discrepancy (`zyrelyx@gmail.com`); Adaption Labs platform credits (`$1,750 / $1,250 / $750` per team member; solo max 1/4 of headline).
