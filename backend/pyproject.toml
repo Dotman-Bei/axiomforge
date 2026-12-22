@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "axiomforge"
+version = "0.1.0"
+description = "Neuro-symbolic multi-agent policy compiler, Z3 formal verifier, and proof-carrying decision API"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115.0,<1.0",
+  "uvicorn[standard]>=0.32.0,<1.0",
+  "pydantic>=2.10.0,<3.0",
+  "z3-solver>=4.13.0,<5.0",
+  "httpx>=0.28.0,<1.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0,<9.0",
+  "pytest-asyncio>=0.24.0,<1.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["axiomforge"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+testpaths = ["tests"]
