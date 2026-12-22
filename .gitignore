@@ -1,0 +1,19 @@
+# Environment & secrets (never commit)
+.env
+.env.*
+!.env.example
+storage-state*.json
+
+# Dependencies & build output
+node_modules/
+dist/
+build/
+.next/
+__pycache__/
+*.pyc
+.venv/
+venv-voice/
+
+# OS & editor
+.DS_Store
+Thumbs.db
