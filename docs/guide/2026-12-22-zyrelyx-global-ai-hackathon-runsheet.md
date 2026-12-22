@@ -24,9 +24,9 @@
   - Architecture & setup write-up on Devpost
 
 ## Canonical Repo
-- **Repo:** `Dotman-Bei/zyrelyx-global-ai-hackathon-2026` (private — must flip **public** at Step 3 before deadline)
+- **Repo:** `Dotman-Bei/axiomforge` *(upgraded/renamed from `Dotman-Bei/zyrelyx-global-ai-hackathon-2026` at Step 0; private — must flip **public** at Step 3 before deadline)*
 - **Local Path:** `c:\Users\bamig\Documents\VIBE CODE\Heisbei Builds\zyrelyx-global-ai-hackathon-2026`
-- **Note:** Initial event-named repo; Step `0` (`idea-forge`) will rename it to `<project-slug>` after committing the winning brief (`repo-bootstrap.md`).
+- **Winning Brief:** [docs/idea-forge/2026-12-22-axiomforge-brief.md](../idea-forge/2026-12-22-axiomforge-brief.md) (`fde6e9c`)
 
 ## Tollgate Report & Verdicts
 - **Report:** [docs/tollgate/2026-12-22-tollgate.md](../tollgate/2026-12-22-tollgate.md) (commit `13ea126`)
