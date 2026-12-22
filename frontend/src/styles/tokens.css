@@ -1,0 +1,283 @@
+/* Visual source: docs/design/frontend-reference.md (Oxide Computer Company reference) */
+:root {
+  /* Color roles — observed directly from oxide-desktop.png / oxide-mobile.png */
+  --bg-canvas: #0A0E11;
+  --bg-canvas-alt: #0B0E12;
+  --bg-surface: #12161A;
+  --bg-console: #181A1D;
+  --bg-inset: #06090B;
+
+  --text-primary: #DEDEDE;
+  --text-secondary: #9D9E9F;
+  --text-muted: #6C6E70;
+
+  --border-subtle: #1F2124;
+  --border-strong: #2E3134;
+
+  --accent: #00D892;
+  --accent-surface: #002923;
+  --accent-surface-hover: #003E32;
+  --accent-border: #057351;
+
+  --status-success: #00D892;
+  --status-danger: #D95B7A;
+  --status-danger-surface: #291219;
+  --status-danger-border: #632537;
+  --status-warning: #E2A84B;
+  --status-warning-surface: #241C0E;
+  --status-warning-border: #59421B;
+
+  /* Typography — closest free Google Fonts to Suisse International + GT America Mono */
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Shape consistency lock: razor-crisp architectural corners */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Spacing & container rhythm */
+  --container-max: 1280px;
+  --console-max: 1440px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Motion */
+  --ease-tech: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 150ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Shared brand mark (used in both / and /app top bars) */
+.af-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.af-brand__mark {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  line-height: 1;
+  background-color: var(--accent-surface);
+}
+
+/* Shared typography utilities */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.mono-data {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Oxide dark-emerald bordered CTA */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background-color: var(--accent-surface);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-tech),
+    border-color var(--dur-fast) var(--ease-tech),
+    transform var(--dur-fast) var(--ease-tech);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-surface-hover);
+  border-color: var(--accent);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-tech),
+    border-color var(--dur-fast) var(--ease-tech),
+    transform var(--dur-fast) var(--ease-tech);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-surface);
+  border-color: var(--text-muted);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Tinted technical status pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.status-pill--success {
+  background-color: var(--accent-surface);
+  border-color: var(--accent-border);
+  color: var(--status-success);
+}
+
+.status-pill--danger {
+  background-color: var(--status-danger-surface);
+  border-color: var(--status-danger-border);
+  color: var(--status-danger);
+}
+
+.status-pill--warning {
+  background-color: var(--status-warning-surface);
+  border-color: var(--status-warning-border);
+  color: var(--status-warning);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.status-dot--pulse {
+  animation: af-pulse 1.8s var(--ease-tech) infinite;
+}
+
+@keyframes af-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
