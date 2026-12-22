@@ -7,12 +7,18 @@ storage-state*.json
 # Dependencies & build output
 node_modules/
 dist/
-build/
+/build/
+frontend/build/
+backend/build/
 .next/
 __pycache__/
 *.pyc
 .venv/
 venv-voice/
+data/
+*.db
+*.db-wal
+*.db-shm
 
 # OS & editor
 .DS_Store
