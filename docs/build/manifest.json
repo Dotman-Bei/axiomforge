@@ -1,0 +1,906 @@
+{
+  "project": "axiomforge",
+  "spec": "docs/build/specs/2026-12-22-axiomforge-design.md",
+  "subsystems": ["engine", "agents-api", "frontend-data", "deploy-and-docs"],
+  "tasks": [
+    {
+      "id": "engine:1",
+      "subsystem": "engine",
+      "title": "Scaffold Python backend package and pytest harness",
+      "plan": "docs/build/plans/2026-12-22-engine.md",
+      "depends_on": [],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [
+          "backend/pyproject.toml",
+          "backend/axiomforge/__init__.py",
+          "backend/axiomforge/engine/__init__.py",
+          "backend/axiomforge/api/__init__.py",
+          "backend/tests/__init__.py"
+        ],
+        "modify": [],
+        "test": ["backend/tests/test_smoke_env.py"]
+      },
+      "provides": ["backend/pyproject.toml"],
+      "requires": [],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_smoke_env.py -v",
+        "expect": "1 passed"
+      },
+      "commit": "chore(engine): scaffold Python backend package and pytest harness",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "engine:2",
+      "subsystem": "engine",
+      "title": "Implement Typed Policy IR AST and exact Decimal precision helpers",
+      "plan": "docs/build/plans/2026-12-22-engine.md",
+      "depends_on": ["engine:1"],
+      "effort": "medium",
+      "files": {
+        "create": ["backend/axiomforge/engine/ir.py"],
+        "modify": [],
+        "test": ["backend/tests/test_ir.py"]
+      },
+      "provides": [
+        "parse_exact_decimal(v: Any) -> Decimal",
+        "decimal_to_fixed_str(d: Decimal) -> str",
+        "DomainField",
+        "AtomicClause",
+        "Expr",
+        "AllOf",
+        "AnyOf",
+        "Not",
+        "Compare",
+        "InSet",
+        "PolicyRule",
+        "SafetyInvariant",
+        "PolicyIR",
+        "CompilerDiagnostic",
+        "ir_sha256(ir: PolicyIR) -> str"
+      ],
+      "requires": ["backend/pyproject.toml"],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_ir.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(engine): add Typed Policy IR AST and exact Decimal precision helpers",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "engine:3",
+      "subsystem": "engine",
+      "title": "Implement structural and semantic IR validator",
+      "plan": "docs/build/plans/2026-12-22-engine.md",
+      "depends_on": ["engine:2"],
+      "effort": "medium",
+      "files": {
+        "create": ["backend/axiomforge/engine/validator.py"],
+        "modify": [],
+        "test": ["backend/tests/test_validator.py"]
+      },
+      "provides": ["validate_policy_ir(ir: PolicyIR) -> list[CompilerDiagnostic]"],
+      "requires": [
+        "DomainField",
+        "Expr",
+        "AllOf",
+        "AnyOf",
+        "Not",
+        "Compare",
+        "InSet",
+        "PolicyIR",
+        "CompilerDiagnostic",
+        "parse_exact_decimal(v: Any) -> Decimal"
+      ],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_validator.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(engine): add structural and semantic PolicyIR validator",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "engine:4",
+      "subsystem": "engine",
+      "title": "Implement deterministic IR-to-Z3 compiler and exact model extractor",
+      "plan": "docs/build/plans/2026-12-22-engine.md",
+      "depends_on": ["engine:2", "engine:3"],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": ["backend/axiomforge/engine/z3_compiler.py"],
+        "modify": [],
+        "test": ["backend/tests/test_z3_compiler.py"]
+      },
+      "provides": [
+        "CompiledPolicy",
+        "compile_policy_to_z3(ir: PolicyIR) -> CompiledPolicy",
+        "encode_expr(expr: Expr, compiled: CompiledPolicy) -> z3.BoolRef",
+        "extract_model_payload(model: z3.ModelRef, compiled: CompiledPolicy, constraint_expr: z3.BoolRef | None = None) -> dict[str, int | float | bool | str]"
+      ],
+      "requires": [
+        "PolicyIR",
+        "DomainField",
+        "Expr",
+        "AllOf",
+        "AnyOf",
+        "Not",
+        "Compare",
+        "InSet",
+        "parse_exact_decimal(v: Any) -> Decimal",
+        "decimal_to_fixed_str(d: Decimal) -> str",
+        "validate_policy_ir(ir: PolicyIR) -> list[CompilerDiagnostic]"
+      ],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_z3_compiler.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(engine): implement deterministic IR-to-Z3 compiler and exact model extractor",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "engine:5",
+      "subsystem": "engine",
+      "title": "Implement 4-proof Z3 formal verifier and certification predicate",
+      "plan": "docs/build/plans/2026-12-22-engine.md",
+      "depends_on": ["engine:4"],
+      "effort": "xhigh",
+      "model_tier": "top",
+      "files": {
+        "create": ["backend/axiomforge/engine/verifier.py"],
+        "modify": [],
+        "test": ["backend/tests/test_verifier.py"]
+      },
+      "provides": [
+        "ContradictionDefect",
+        "CoverageGapDefect",
+        "ShadowedRuleDefect",
+        "InvariantBreachDefect",
+        "VerificationReport",
+        "verify_policy_ir(ir: PolicyIR, timeout_ms: int = 5000, max_gap_witnesses: int = 3) -> VerificationReport"
+      ],
+      "requires": [
+        "PolicyIR",
+        "CompiledPolicy",
+        "compile_policy_to_z3(ir: PolicyIR) -> CompiledPolicy",
+        "extract_model_payload(model: z3.ModelRef, compiled: CompiledPolicy, constraint_expr: z3.BoolRef | None = None) -> dict[str, int | float | bool | str]",
+        "decimal_to_fixed_str(d: Decimal) -> str",
+        "parse_exact_decimal(v: Any) -> Decimal"
+      ],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_verifier.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(engine): implement 4-proof Z3 formal verifier and certification predicate",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "engine:6",
+      "subsystem": "engine",
+      "title": "Implement sub-10ms Proof-Carrying Decision Evaluator",
+      "plan": "docs/build/plans/2026-12-22-engine.md",
+      "depends_on": ["engine:4"],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": ["backend/axiomforge/engine/evaluator.py"],
+        "modify": [],
+        "test": ["backend/tests/test_evaluator.py"]
+      },
+      "provides": [
+        "PayloadValidationError",
+        "DecisionResult",
+        "evaluate_decision(ir: PolicyIR, payload: dict[str, Any]) -> DecisionResult",
+        "synthesize_fallback_cases(ir: PolicyIR) -> list[dict[str, Any]]"
+      ],
+      "requires": [
+        "PolicyIR",
+        "DomainField",
+        "AtomicClause",
+        "Expr",
+        "AllOf",
+        "AnyOf",
+        "Not",
+        "Compare",
+        "InSet",
+        "parse_exact_decimal(v: Any) -> Decimal",
+        "decimal_to_fixed_str(d: Decimal) -> str",
+        "ir_sha256(ir: PolicyIR) -> str",
+        "compile_policy_to_z3(ir: PolicyIR) -> CompiledPolicy"
+      ],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_evaluator.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(engine): implement sub-10ms Proof-Carrying Decision Evaluator",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "engine:7",
+      "subsystem": "engine",
+      "title": "Author 3 enterprise policy presets and curated adversarial edge cases",
+      "plan": "docs/build/plans/2026-12-22-engine.md",
+      "depends_on": ["engine:1"],
+      "effort": "medium",
+      "files": {
+        "create": ["backend/axiomforge/engine/presets.py"],
+        "modify": [],
+        "test": ["backend/tests/test_presets.py"]
+      },
+      "provides": [
+        "AdversarialCase",
+        "PolicyPreset",
+        "list_presets() -> list[PolicyPreset]",
+        "get_preset(preset_key: str) -> PolicyPreset | None",
+        "normalize_policy_text(text: str) -> str"
+      ],
+      "requires": ["backend/pyproject.toml"],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_presets.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(engine): add 3 enterprise policy presets and curated adversarial edge cases",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agents-api:1",
+      "subsystem": "agents-api",
+      "title": "Implement environment settings and SQLite WAL event-sourced store",
+      "plan": "docs/build/plans/2026-12-22-agents-api.md",
+      "depends_on": ["engine:1"],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "backend/axiomforge/api/config.py",
+          "backend/axiomforge/api/db.py"
+        ],
+        "modify": [],
+        "test": ["backend/tests/test_db.py"]
+      },
+      "provides": ["Settings", "load_settings() -> Settings", "AxiomDatabase"],
+      "requires": ["backend/pyproject.toml"],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_db.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(agents-api): add env config and SQLite WAL event-sourced store",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agents-api:2",
+      "subsystem": "agents-api",
+      "title": "Implement multi-provider LLM router, circuit breaker, BYOK and secret sanitizer",
+      "plan": "docs/build/plans/2026-12-22-agents-api.md",
+      "depends_on": ["agents-api:1"],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": ["backend/axiomforge/api/llm_router.py"],
+        "modify": [],
+        "test": ["backend/tests/test_llm_router.py"]
+      },
+      "provides": [
+        "LLMResponse",
+        "LLMProvider",
+        "ProviderTimeoutError",
+        "ProviderCallError",
+        "ByokConfig",
+        "sanitize_error_message(message: str, secrets: Iterable[str] = ()) -> str",
+        "GeminiAdapter",
+        "GroqAdapter",
+        "LLMRouter"
+      ],
+      "requires": ["Settings"],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_llm_router.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(agents-api): add multi-provider LLM router, circuit breaker, BYOK and sanitizer",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agents-api:3",
+      "subsystem": "agents-api",
+      "title": "Implement four-agent compiler, verifier and Z3-gated PolicyMediator",
+      "plan": "docs/build/plans/2026-12-22-agents-api.md",
+      "depends_on": ["engine:5", "agents-api:2"],
+      "effort": "xhigh",
+      "model_tier": "top",
+      "files": {
+        "create": ["backend/axiomforge/api/agents.py"],
+        "modify": [],
+        "test": ["backend/tests/test_agents.py"]
+      },
+      "provides": [
+        "ClauseExtractionResult",
+        "ClauseRedlineDiff",
+        "FormalProofCertificate",
+        "align_clause_spans(raw_text: str, clauses: list[AtomicClause]) -> list[AtomicClause]",
+        "mint_formal_certificate(policy_id: str, policy_version_id: str, ir: PolicyIR, before_report: VerificationReport, after_report: VerificationReport, redline_diffs: list[ClauseRedlineDiff]) -> FormalProofCertificate",
+        "run_clause_extractor",
+        "run_formalizer_attempt",
+        "run_policy_mediator_attempt",
+        "run_raw_llm_decision"
+      ],
+      "requires": [
+        "AtomicClause",
+        "DomainField",
+        "Compare",
+        "PolicyRule",
+        "SafetyInvariant",
+        "PolicyIR",
+        "CompilerDiagnostic",
+        "ir_sha256(ir: PolicyIR) -> str",
+        "validate_policy_ir(ir: PolicyIR) -> list[CompilerDiagnostic]",
+        "VerificationReport",
+        "verify_policy_ir(ir: PolicyIR, timeout_ms: int = 5000, max_gap_witnesses: int = 3) -> VerificationReport",
+        "Settings",
+        "LLMProvider",
+        "LLMRouter",
+        "LLMResponse",
+        "ByokConfig",
+        "sanitize_error_message(message: str, secrets: Iterable[str] = ()) -> str"
+      ],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_agents.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(agents-api): implement 4-agent compiler, verifier and Z3-gated PolicyMediator",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agents-api:4",
+      "subsystem": "agents-api",
+      "title": "Implement event-sourced DAG runner, checkpoint recovery, SSE broker and audit cache",
+      "plan": "docs/build/plans/2026-12-22-agents-api.md",
+      "depends_on": ["agents-api:1", "agents-api:3", "engine:7"],
+      "effort": "xhigh",
+      "model_tier": "top",
+      "files": {
+        "create": ["backend/axiomforge/api/dag_runner.py"],
+        "modify": [],
+        "test": ["backend/tests/test_dag_runner.py"]
+      },
+      "provides": ["FaultConfig", "EventBroker", "DagRunner"],
+      "requires": [
+        "Settings",
+        "AxiomDatabase",
+        "PolicyIR",
+        "CompilerDiagnostic",
+        "VerificationReport",
+        "verify_policy_ir(ir: PolicyIR, timeout_ms: int = 5000, max_gap_witnesses: int = 3) -> VerificationReport",
+        "normalize_policy_text(text: str) -> str",
+        "LLMProvider",
+        "LLMResponse",
+        "LLMRouter",
+        "ByokConfig",
+        "sanitize_error_message(message: str, secrets: Iterable[str] = ()) -> str",
+        "ClauseRedlineDiff",
+        "mint_formal_certificate(policy_id: str, policy_version_id: str, ir: PolicyIR, before_report: VerificationReport, after_report: VerificationReport, redline_diffs: list[ClauseRedlineDiff]) -> FormalProofCertificate",
+        "run_clause_extractor",
+        "run_formalizer_attempt",
+        "run_policy_mediator_attempt"
+      ],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_dag_runner.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(agents-api): implement event-sourced DAG runner, SSE broker and audit cache",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agents-api:5",
+      "subsystem": "agents-api",
+      "title": "Implement dual-bucket per-IP rate limiter and REST/SSE DTO schemas",
+      "plan": "docs/build/plans/2026-12-22-agents-api.md",
+      "depends_on": ["engine:5", "engine:6", "engine:7", "agents-api:3"],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "backend/axiomforge/api/rate_limit.py",
+          "backend/axiomforge/api/schemas.py"
+        ],
+        "modify": [],
+        "test": ["backend/tests/test_rate_limit.py"]
+      },
+      "provides": [
+        "DualBucketRateLimiter",
+        "resolve_client_ip(request: Request, trust_proxy: bool) -> str",
+        "ProvidersStatusDTO",
+        "HealthResponse",
+        "PresetsResponse",
+        "AuditRunRequest",
+        "RepairRunRequest",
+        "RunStartResponse",
+        "RunCheckpointDTO",
+        "PolicyVersionDetailDTO",
+        "RunDetailDTO",
+        "DecisionRequest",
+        "AblationCaseInput",
+        "RawLlmOutcomeDTO",
+        "AblationCaseResultDTO",
+        "AblationSummaryDTO",
+        "AblationRequest",
+        "AblationResponse"
+      ],
+      "requires": [
+        "PolicyIR",
+        "AtomicClause",
+        "VerificationReport",
+        "DecisionResult",
+        "PolicyPreset",
+        "ClauseRedlineDiff",
+        "FormalProofCertificate"
+      ],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_rate_limit.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(agents-api): add dual-bucket per-IP rate limiter and API schemas",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agents-api:6",
+      "subsystem": "agents-api",
+      "title": "Implement FastAPI REST, SSE streaming, `/decide` and parallel `/ablate` service",
+      "plan": "docs/build/plans/2026-12-22-agents-api.md",
+      "depends_on": ["agents-api:4", "agents-api:5", "engine:6"],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": ["backend/axiomforge/api/app.py"],
+        "modify": [],
+        "test": ["backend/tests/test_api_app.py"]
+      },
+      "provides": ["create_app(settings: Settings | None = None, router: LLMRouter | None = None) -> FastAPI"],
+      "requires": [
+        "Settings",
+        "load_settings() -> Settings",
+        "AxiomDatabase",
+        "LLMProvider",
+        "LLMResponse",
+        "LLMRouter",
+        "ProviderCallError",
+        "ByokConfig",
+        "sanitize_error_message(message: str, secrets: Iterable[str] = ()) -> str",
+        "FaultConfig",
+        "EventBroker",
+        "DagRunner",
+        "DualBucketRateLimiter",
+        "resolve_client_ip(request: Request, trust_proxy: bool) -> str",
+        "list_presets() -> list[PolicyPreset]",
+        "get_preset(preset_key: str) -> PolicyPreset | None",
+        "normalize_policy_text(text: str) -> str",
+        "PayloadValidationError",
+        "DecisionResult",
+        "evaluate_decision(ir: PolicyIR, payload: dict[str, Any]) -> DecisionResult",
+        "synthesize_fallback_cases(ir: PolicyIR) -> list[dict[str, Any]]",
+        "AtomicClause",
+        "PolicyIR",
+        "VerificationReport",
+        "ClauseRedlineDiff",
+        "FormalProofCertificate",
+        "run_raw_llm_decision",
+        "ProvidersStatusDTO",
+        "HealthResponse",
+        "PresetsResponse",
+        "AuditRunRequest",
+        "RepairRunRequest",
+        "RunStartResponse",
+        "RunCheckpointDTO",
+        "PolicyVersionDetailDTO",
+        "RunDetailDTO",
+        "DecisionRequest",
+        "AblationCaseInput",
+        "RawLlmOutcomeDTO",
+        "AblationCaseResultDTO",
+        "AblationSummaryDTO",
+        "AblationRequest",
+        "AblationResponse"
+      ],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_api_app.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(agents-api): implement FastAPI REST, SSE streaming, decide and parallel ablate routes",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-data:1",
+      "subsystem": "frontend-data",
+      "title": "Scaffold headless Vite, React, TypeScript and Vitest frontend workspace",
+      "plan": "docs/build/plans/2026-12-22-frontend-data.md",
+      "depends_on": [],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [
+          "frontend/package.json",
+          "frontend/tsconfig.json",
+          "frontend/vite.config.ts",
+          "frontend/vitest.config.ts"
+        ],
+        "modify": [],
+        "test": ["frontend/src/__tests__/setup.test.ts"]
+      },
+      "provides": ["frontend/package.json"],
+      "requires": [],
+      "gate": {
+        "run": "npm --prefix frontend run test -- --run src/__tests__/setup.test.ts",
+        "expect": "passed"
+      },
+      "commit": "chore(frontend-data): scaffold headless Vite, React, TypeScript and Vitest workspace",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-data:2",
+      "subsystem": "frontend-data",
+      "title": "Define exact TypeScript API and SSE contract types",
+      "plan": "docs/build/plans/2026-12-22-frontend-data.md",
+      "depends_on": ["frontend-data:1"],
+      "effort": "medium",
+      "files": {
+        "create": ["frontend/src/types/api.ts"],
+        "modify": [],
+        "test": ["frontend/src/types/__tests__/api.test.ts"]
+      },
+      "provides": [
+        "ByokProvider",
+        "ProvidersStatus",
+        "PresetsResponse",
+        "RunStreamEventType",
+        "HealthResponse",
+        "PolicyPreset",
+        "AdversarialCase",
+        "AuditRunRequest",
+        "RepairRunRequest",
+        "RunStartResponse",
+        "RunCheckpoint",
+        "RunStreamEvent",
+        "RunDetail",
+        "DomainField",
+        "AtomicClause",
+        "PolicyRule",
+        "SafetyInvariant",
+        "PolicyIR",
+        "ContradictionDefect",
+        "CoverageGapDefect",
+        "ShadowedRuleDefect",
+        "InvariantBreachDefect",
+        "VerificationReport",
+        "ClauseRedlineDiff",
+        "FormalProofCertificate",
+        "PolicyVersionDetail",
+        "DecisionRequest",
+        "DecisionResult",
+        "AblationCaseInput",
+        "AblationCaseResult",
+        "AblationResponse",
+        "ByokCredentials"
+      ],
+      "requires": ["frontend/package.json"],
+      "gate": {
+        "run": "npm --prefix frontend run test -- --run src/types/__tests__/api.test.ts",
+        "expect": "passed"
+      },
+      "commit": "feat(frontend-data): define strict TypeScript API and SSE contract types",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-data:3",
+      "subsystem": "frontend-data",
+      "title": "Implement typed API client, BYOK headers, curl generator and clause highlight helpers",
+      "plan": "docs/build/plans/2026-12-22-frontend-data.md",
+      "depends_on": ["frontend-data:2"],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "frontend/src/lib/apiClient.ts",
+          "frontend/src/lib/curlGenerator.ts",
+          "frontend/src/lib/clauseHighlight.ts"
+        ],
+        "modify": [],
+        "test": ["frontend/src/lib/__tests__/lib.test.ts"]
+      },
+      "provides": [
+        "ApiClient",
+        "ApiError",
+        "createApiClient(baseUrl?: string): ApiClient",
+        "buildDecideCurl(origin: string, policyId: string, payload: Record<string, unknown>, versionId?: string): string",
+        "TextSegment",
+        "ScorecardDelta",
+        "buildHighlightedSegments(rawText: string, clauses: AtomicClause[], activeClauseIds: string[]): TextSegment[]",
+        "summarizeScorecardDelta(before: VerificationReport, after: VerificationReport): ScorecardDelta"
+      ],
+      "requires": [
+        "PresetsResponse",
+        "HealthResponse",
+        "PolicyPreset",
+        "AuditRunRequest",
+        "RepairRunRequest",
+        "RunStartResponse",
+        "RunDetail",
+        "PolicyVersionDetail",
+        "FormalProofCertificate",
+        "DecisionRequest",
+        "DecisionResult",
+        "AblationCaseInput",
+        "AblationResponse",
+        "ByokCredentials",
+        "AtomicClause",
+        "VerificationReport"
+      ],
+      "gate": {
+        "run": "npm --prefix frontend run test -- --run src/lib/__tests__/lib.test.ts",
+        "expect": "passed"
+      },
+      "commit": "feat(frontend-data): implement API client, curl generator and clause highlight helpers",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-data:4",
+      "subsystem": "frontend-data",
+      "title": "Implement memory-only BYOK and live SSE stream hooks",
+      "plan": "docs/build/plans/2026-12-22-frontend-data.md",
+      "depends_on": ["frontend-data:2"],
+      "effort": "high",
+      "files": {
+        "create": [
+          "frontend/src/hooks/useByokCredentials.ts",
+          "frontend/src/hooks/useRunStream.ts"
+        ],
+        "modify": [],
+        "test": ["frontend/src/hooks/__tests__/streamAndByok.test.ts"]
+      },
+      "provides": [
+        "UseByokCredentialsResult",
+        "useByokCredentials(): UseByokCredentialsResult",
+        "UseRunStreamResult",
+        "useRunStream(runId: string | null, baseUrl?: string): UseRunStreamResult"
+      ],
+      "requires": [
+        "ByokProvider",
+        "ByokCredentials",
+        "RunStreamEvent",
+        "RunStreamEventType"
+      ],
+      "gate": {
+        "run": "npm --prefix frontend run test -- --run src/hooks/__tests__/streamAndByok.test.ts",
+        "expect": "passed"
+      },
+      "commit": "feat(frontend-data): implement memory-only BYOK and live SSE stream hooks",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-data:5",
+      "subsystem": "frontend-data",
+      "title": "Implement policy workspace, decision playground and ablation bench hooks",
+      "plan": "docs/build/plans/2026-12-22-frontend-data.md",
+      "depends_on": ["frontend-data:3", "frontend-data:4"],
+      "effort": "high",
+      "files": {
+        "create": [
+          "frontend/src/hooks/usePolicyWorkspace.ts",
+          "frontend/src/hooks/useDecisionPlayground.ts",
+          "frontend/src/hooks/useAblationBench.ts"
+        ],
+        "modify": [],
+        "test": ["frontend/src/hooks/__tests__/workspaceHooks.test.ts"]
+      },
+      "provides": [
+        "UsePolicyWorkspaceResult",
+        "usePolicyWorkspace(client: ApiClient): UsePolicyWorkspaceResult",
+        "UseDecisionPlaygroundResult",
+        "useDecisionPlayground(client: ApiClient, policyId: string | null, activeVersion: PolicyVersionDetail | null): UseDecisionPlaygroundResult",
+        "UseAblationBenchResult",
+        "useAblationBench(client: ApiClient, policyId: string | null, activeVersion: PolicyVersionDetail | null): UseAblationBenchResult"
+      ],
+      "requires": [
+        "ApiClient",
+        "ApiError",
+        "buildDecideCurl(origin: string, policyId: string, payload: Record<string, unknown>, versionId?: string): string",
+        "UseRunStreamResult",
+        "useRunStream(runId: string | null, baseUrl?: string): UseRunStreamResult",
+        "DomainField",
+        "PolicyPreset",
+        "RunDetail",
+        "PolicyVersionDetail",
+        "FormalProofCertificate",
+        "DecisionResult",
+        "AblationResponse",
+        "AblationCaseInput",
+        "ByokCredentials"
+      ],
+      "gate": {
+        "run": "npm --prefix frontend run verify",
+        "expect": "passed"
+      },
+      "commit": "feat(frontend-data): implement policy workspace, decision playground and ablation hooks",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "deploy-and-docs:1",
+      "subsystem": "deploy-and-docs",
+      "title": "Mount single-origin SPA static bundle in FastAPI",
+      "plan": "docs/build/plans/2026-12-22-deploy-and-docs.md",
+      "depends_on": ["agents-api:6"],
+      "effort": "medium",
+      "files": {
+        "create": ["backend/axiomforge/api/static_spa.py"],
+        "modify": ["backend/axiomforge/api/app.py"],
+        "test": ["backend/tests/test_static_spa.py"]
+      },
+      "provides": ["mount_spa(app: FastAPI, dist_dir: Path) -> bool"],
+      "requires": [
+        "create_app(settings: Settings | None = None, router: LLMRouter | None = None) -> FastAPI",
+        "Settings"
+      ],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_static_spa.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(deploy-and-docs): mount single-origin SPA static bundle in FastAPI",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "deploy-and-docs:2",
+      "subsystem": "deploy-and-docs",
+      "title": "Author multi-stage Dockerfile, Render/Fly.io blueprints and `.env.example`",
+      "plan": "docs/build/plans/2026-12-22-deploy-and-docs.md",
+      "depends_on": ["deploy-and-docs:1", "frontend-data:5"],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [
+          "Dockerfile",
+          ".dockerignore",
+          "render.yaml",
+          "fly.toml",
+          ".env.example"
+        ],
+        "modify": [],
+        "test": ["backend/tests/test_packaging.py"]
+      },
+      "provides": ["Dockerfile", "render.yaml", "fly.toml", ".env.example"],
+      "requires": [
+        "mount_spa(app: FastAPI, dist_dir: Path) -> bool",
+        "frontend/package.json"
+      ],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_packaging.py -v",
+        "expect": "passed"
+      },
+      "commit": "chore(deploy-and-docs): add multi-stage Dockerfile, cloud blueprints and .env.example",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "deploy-and-docs:3",
+      "subsystem": "deploy-and-docs",
+      "title": "Implement incognito E2E smoke test script",
+      "plan": "docs/build/plans/2026-12-22-deploy-and-docs.md",
+      "depends_on": ["deploy-and-docs:1"],
+      "effort": "medium",
+      "files": {
+        "create": ["scripts/smoke_e2e.py"],
+        "modify": [],
+        "test": ["backend/tests/test_smoke_e2e.py"]
+      },
+      "provides": ["scripts/smoke_e2e.py"],
+      "requires": [
+        "create_app(settings: Settings | None = None, router: LLMRouter | None = None) -> FastAPI",
+        "Settings",
+        "LLMRouter",
+        "LLMProvider",
+        "LLMResponse"
+      ],
+      "gate": {
+        "run": "uv run --project backend pytest backend/tests/test_smoke_e2e.py -v",
+        "expect": "passed"
+      },
+      "commit": "feat(deploy-and-docs): add incognito E2E smoke test script",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "deploy-and-docs:4",
+      "subsystem": "deploy-and-docs",
+      "title": "Write schema-locked R5-agent-ai README with Zyrelyx third-party disclosures",
+      "plan": "docs/build/plans/2026-12-22-deploy-and-docs.md",
+      "depends_on": ["deploy-and-docs:2", "deploy-and-docs:3"],
+      "effort": "medium",
+      "files": {
+        "create": [],
+        "modify": ["README.md"],
+        "test": []
+      },
+      "provides": ["README.md"],
+      "requires": [
+        "Dockerfile",
+        "render.yaml",
+        "fly.toml",
+        ".env.example",
+        "scripts/smoke_e2e.py"
+      ],
+      "gate": {
+        "run": "$want = @('# AxiomForge','## Demo','## What it does','## Quickstart','## Built at Zyrelyx Global AI Hackathon','## How the agent works','## Prompts & safety','## Run it','## Tech stack','## Roadmap','## License'); $stamp = '<!-- readme-schema: R5-agent-ai v1 -->'; $lines = Get-Content README.md -Encoding UTF8; $inFence = $false; $got = foreach ($l in $lines) { if ($l -match '^\\x60{3}') { $inFence = -not $inFence } elseif (-not $inFence -and $l -cmatch '^#{1,2} ') { $l } }; $ok = ($got.Count -eq $want.Count); if ($ok) { for ($i = 0; $i -lt $want.Count; $i++) { if ($got[$i] -cne $want[$i]) { $ok = $false } } }; if ($ok -and ($lines[0] -ceq $stamp)) { 'PASS' } else { 'FAIL'; exit 1 }",
+        "expect": "PASS"
+      },
+      "commit": "docs(deploy-and-docs): write schema-locked R5-agent-ai README with third-party disclosures",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "deploy-and-docs:5",
+      "subsystem": "deploy-and-docs",
+      "title": "Deploy single-origin container and verify live incognito URL",
+      "plan": "docs/build/plans/2026-12-22-deploy-and-docs.md",
+      "depends_on": ["deploy-and-docs:2", "deploy-and-docs:3", "deploy-and-docs:4"],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [],
+        "modify": [],
+        "test": []
+      },
+      "provides": ["AXIOMFORGE_LIVE_URL"],
+      "requires": [
+        "Dockerfile",
+        "render.yaml",
+        "fly.toml",
+        "scripts/smoke_e2e.py"
+      ],
+      "gate": {
+        "run": "uv run --project backend python scripts/smoke_e2e.py --base-url $env:AXIOMFORGE_LIVE_URL",
+        "expect": "\"certified_safe\": true"
+      },
+      "commit": "chore(deploy-and-docs): verify live single-origin deployment in incognito mode",
+      "human_gate": true,
+      "gate_profile": "deploy",
+      "allow_empty": true,
+      "status": "pending"
+    }
+  ]
+}

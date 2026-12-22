@@ -381,7 +381,7 @@ Configured with `PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_ti
 - `GEMINI_MODEL` — Optional override (default `gemini-2.5-flash`)
 - `GROQ_MODEL` — Optional override (default `llama-3.3-70b-versatile`)
 - `AXIOMFORGE_DB_PATH` — SQLite database path (default `data/axiomforge.db`)
-- `AXIOMFORGE_FRONTEND_DIST` — Built SPA directory (default `../frontend/dist`)
+- `AXIOMFORGE_FRONTEND_DIST` — Built SPA directory (default `frontend/dist`)
 - `AXIOMFORGE_TRUST_PROXY` — Trust `Fly-Client-IP` / `X-Forwarded-For` for per-IP rate limits (default `false` locally, `true` in Docker)
 - `AXIOMFORGE_LLM_RATE_LIMIT_RPM` — Per-IP RPM for server-funded LLM routes (default `12`)
 - `AXIOMFORGE_DECIDE_RATE_LIMIT_RPM` — Per-IP RPM for `/decide` and BYOK routes (default `120`)
