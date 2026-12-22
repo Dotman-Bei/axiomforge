@@ -14,6 +14,7 @@ Visual source: docs/design/frontend-reference.md. Build to it exactly; do not re
 **Files:**
 - Create: `frontend/index.html`
 - Create: `frontend/src/styles/tokens.css`
+- Modify: `frontend/vitest.config.ts`
 - Test: `frontend/src/styles/__tests__/tokens.test.ts`
 
 **Depends on:** frontend-data:1
@@ -73,6 +74,21 @@ Visual source: docs/design/frontend-reference.md. Build to it exactly; do not re
       Run: `npm --prefix frontend run test -- --run src/styles/__tests__/tokens.test.ts`
       Expected: FAIL — ENOENT missing `frontend/index.html` and `frontend/src/styles/tokens.css`
 - [ ] **Step 3: Minimal implementation**
+      Modify `frontend/vitest.config.ts` to add `css: true` inside `test` (keeping `environment: 'jsdom'` and `globals: false`) so Vitest 3.x does not stub `.css?raw` imports to `""`:
+      ```ts
+      // frontend/vitest.config.ts
+      import { defineConfig } from 'vitest/config';
+      import react from '@vitejs/plugin-react';
+
+      export default defineConfig({
+        plugins: [react()],
+        test: {
+          environment: 'jsdom',
+          globals: false,
+          css: true,
+        },
+      });
+      ```
       Create `frontend/index.html`:
       ```html
       <!doctype html>

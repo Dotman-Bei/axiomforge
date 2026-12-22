@@ -915,7 +915,7 @@
           "frontend/index.html",
           "frontend/src/styles/tokens.css"
         ],
-        "modify": [],
+        "modify": ["frontend/vitest.config.ts"],
         "test": ["frontend/src/styles/__tests__/tokens.test.ts"]
       },
       "provides": [
