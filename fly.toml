@@ -1,0 +1,25 @@
+# fly.toml
+app = "axiomforge-demo"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  AXIOMFORGE_TRUST_PROXY = "true"
+  AXIOMFORGE_LLM_RATE_LIMIT_RPM = "12"
+  AXIOMFORGE_DECIDE_RATE_LIMIT_RPM = "120"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[http_service.checks]]
+  interval = "30s"
+  timeout = "5s"
+  grace_period = "15s"
+  method = "GET"
+  path = "/health"
