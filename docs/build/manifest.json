@@ -1,7 +1,7 @@
 {
   "project": "axiomforge",
   "spec": "docs/build/specs/2026-12-22-axiomforge-design.md",
-  "subsystems": ["engine", "agents-api", "frontend-data", "deploy-and-docs"],
+  "subsystems": ["engine", "agents-api", "frontend-data", "frontend-ui", "deploy-and-docs"],
   "tasks": [
     {
       "id": "engine:1",
@@ -900,6 +900,250 @@
       "human_gate": true,
       "gate_profile": "deploy",
       "allow_empty": true,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-ui:1",
+      "subsystem": "frontend-ui",
+      "title": "Define Oxide-reference design tokens, typography and HTML shell",
+      "plan": "docs/build/plans/2026-12-22-frontend-ui.md",
+      "depends_on": ["frontend-data:1"],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [
+          "frontend/index.html",
+          "frontend/src/styles/tokens.css"
+        ],
+        "modify": [],
+        "test": ["frontend/src/styles/__tests__/tokens.test.ts"]
+      },
+      "provides": [
+        "frontend/index.html",
+        "frontend/src/styles/tokens.css"
+      ],
+      "requires": ["frontend/package.json"],
+      "gate": {
+        "run": "npm --prefix frontend run test -- --run src/styles/__tests__/tokens.test.ts",
+        "expect": "passed"
+      },
+      "commit": "feat(frontend-ui): add Oxide-reference design tokens, fonts and HTML shell",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-ui:2",
+      "subsystem": "frontend-ui",
+      "title": "Build the Oxide-structured AxiomForge landing page (`/`)",
+      "plan": "docs/build/plans/2026-12-22-frontend-ui.md",
+      "depends_on": ["frontend-ui:1", "frontend-data:2"],
+      "effort": "high",
+      "files": {
+        "create": [
+          "frontend/src/styles/landing.css",
+          "frontend/src/components/LandingPage.tsx"
+        ],
+        "modify": [],
+        "test": ["frontend/src/components/__tests__/LandingPage.test.tsx"]
+      },
+      "provides": ["LandingPageProps", "LandingPage"],
+      "requires": [
+        "frontend/src/styles/tokens.css",
+        "PolicyPreset"
+      ],
+      "gate": {
+        "run": "npm --prefix frontend run test -- --run src/components/__tests__/LandingPage.test.tsx",
+        "expect": "passed"
+      },
+      "commit": "feat(frontend-ui): build Oxide-structured AxiomForge landing page",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-ui:3",
+      "subsystem": "frontend-ui",
+      "title": "Build workbench stylesheet, Policy Intake + BYOK drawer, and Live SSE Execution Trace panels",
+      "plan": "docs/build/plans/2026-12-22-frontend-ui.md",
+      "depends_on": ["frontend-ui:1", "frontend-data:2", "frontend-data:4", "frontend-data:5"],
+      "effort": "high",
+      "files": {
+        "create": [
+          "frontend/src/styles/workbench.css",
+          "frontend/src/components/PolicyIntakePanel.tsx",
+          "frontend/src/components/ExecutionTracePanel.tsx"
+        ],
+        "modify": [],
+        "test": ["frontend/src/components/__tests__/IntakeAndTrace.test.tsx"]
+      },
+      "provides": [
+        "frontend/src/styles/workbench.css",
+        "PolicyIntakePanelProps",
+        "PolicyIntakePanel",
+        "ExecutionTracePanelProps",
+        "ExecutionTracePanel"
+      ],
+      "requires": [
+        "frontend/src/styles/tokens.css",
+        "ByokProvider",
+        "PolicyPreset",
+        "RunDetail",
+        "RunCheckpoint",
+        "RunStreamEvent",
+        "UseByokCredentialsResult",
+        "UseRunStreamResult",
+        "UsePolicyWorkspaceResult"
+      ],
+      "gate": {
+        "run": "npm --prefix frontend run test -- --run src/components/__tests__/IntakeAndTrace.test.tsx",
+        "expect": "passed"
+      },
+      "commit": "feat(frontend-ui): add workbench stylesheet, policy intake BYOK panel and live SSE trace",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-ui:4",
+      "subsystem": "frontend-ui",
+      "title": "Build Verification Scorecard, Verbatim Clause Inspector and Autonomous Mediation panels",
+      "plan": "docs/build/plans/2026-12-22-frontend-ui.md",
+      "depends_on": ["frontend-ui:3", "frontend-data:3", "frontend-data:5"],
+      "effort": "high",
+      "files": {
+        "create": [
+          "frontend/src/components/VerificationInspector.tsx",
+          "frontend/src/components/MediationPanel.tsx"
+        ],
+        "modify": [],
+        "test": ["frontend/src/components/__tests__/VerificationAndMediation.test.tsx"]
+      },
+      "provides": [
+        "VerificationInspectorProps",
+        "VerificationInspector",
+        "MediationPanelProps",
+        "MediationPanel"
+      ],
+      "requires": [
+        "frontend/src/styles/workbench.css",
+        "TextSegment",
+        "ScorecardDelta",
+        "buildHighlightedSegments(rawText: string, clauses: AtomicClause[], activeClauseIds: string[]): TextSegment[]",
+        "summarizeScorecardDelta(before: VerificationReport, after: VerificationReport): ScorecardDelta",
+        "VerificationReport",
+        "ContradictionDefect",
+        "CoverageGapDefect",
+        "ShadowedRuleDefect",
+        "InvariantBreachDefect",
+        "ClauseRedlineDiff",
+        "FormalProofCertificate",
+        "PolicyVersionDetail",
+        "UseByokCredentialsResult",
+        "UsePolicyWorkspaceResult"
+      ],
+      "gate": {
+        "run": "npm --prefix frontend run test -- --run src/components/__tests__/VerificationAndMediation.test.tsx",
+        "expect": "passed"
+      },
+      "commit": "feat(frontend-ui): add VerificationInspector and MediationPanel components",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-ui:5",
+      "subsystem": "frontend-ui",
+      "title": "Build Decision Playground, Parallel Ablation Bench, Workbench Shell (`/app`) and SPA Router",
+      "plan": "docs/build/plans/2026-12-22-frontend-ui.md",
+      "depends_on": ["frontend-ui:2", "frontend-ui:3", "frontend-ui:4", "frontend-data:3", "frontend-data:4", "frontend-data:5"],
+      "effort": "xhigh",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "frontend/src/components/DecisionAndAblationPanel.tsx",
+          "frontend/src/components/WorkbenchPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/main.tsx"
+        ],
+        "modify": [],
+        "test": ["frontend/src/__tests__/AppRoutes.test.tsx"]
+      },
+      "provides": [
+        "DecisionAndAblationPanelProps",
+        "DecisionAndAblationPanel",
+        "WorkbenchPageProps",
+        "WorkbenchPage",
+        "App"
+      ],
+      "requires": [
+        "frontend/index.html",
+        "frontend/src/styles/tokens.css",
+        "frontend/src/styles/workbench.css",
+        "LandingPage",
+        "PolicyIntakePanel",
+        "ExecutionTracePanel",
+        "VerificationInspector",
+        "MediationPanel",
+        "ApiClient",
+        "createApiClient(baseUrl?: string): ApiClient",
+        "UseByokCredentialsResult",
+        "useByokCredentials(): UseByokCredentialsResult",
+        "usePolicyWorkspace(client: ApiClient): UsePolicyWorkspaceResult",
+        "UseDecisionPlaygroundResult",
+        "useDecisionPlayground(client: ApiClient, policyId: string | null, activeVersion: PolicyVersionDetail | null): UseDecisionPlaygroundResult",
+        "UseAblationBenchResult",
+        "useAblationBench(client: ApiClient, policyId: string | null, activeVersion: PolicyVersionDetail | null): UseAblationBenchResult",
+        "DomainField",
+        "DecisionResult",
+        "AblationCaseResult",
+        "AblationResponse",
+        "PolicyPreset",
+        "PolicyVersionDetail",
+        "RunDetail"
+      ],
+      "gate": {
+        "run": "npm --prefix frontend run verify",
+        "expect": "passed"
+      },
+      "commit": "feat(frontend-ui): wire Decision Playground, Ablation Bench, WorkbenchPage and SPA router",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-ui:6",
+      "subsystem": "frontend-ui",
+      "title": "Capture desktop and mobile visual verification screenshots into `docs/design/build/`",
+      "plan": "docs/build/plans/2026-12-22-frontend-ui.md",
+      "depends_on": ["frontend-ui:5"],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "frontend/scripts/capture_visuals.mjs",
+          "docs/design/build/landing-desktop.png",
+          "docs/design/build/landing-mobile.png",
+          "docs/design/build/app-desktop.png",
+          "docs/design/build/app-mobile.png"
+        ],
+        "modify": [],
+        "test": ["frontend/scripts/visual_gate.test.mjs"]
+      },
+      "provides": [
+        "frontend/scripts/capture_visuals.mjs",
+        "docs/design/build/landing-desktop.png",
+        "docs/design/build/landing-mobile.png",
+        "docs/design/build/app-desktop.png",
+        "docs/design/build/app-mobile.png"
+      ],
+      "requires": ["App"],
+      "gate": {
+        "run": "node frontend/scripts/capture_visuals.mjs",
+        "expect": "VISUAL_GATE_PASS"
+      },
+      "commit": "test(frontend-ui): add Playwright desktop and mobile visual verification gate",
+      "human_gate": false,
+      "allow_empty": false,
       "status": "pending"
     }
   ]
