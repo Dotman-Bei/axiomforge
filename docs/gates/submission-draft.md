@@ -11,7 +11,7 @@
 
 - **Project Name:** AxiomForge
 - **Tagline (≤ 140 chars):** Neuro-symbolic multi-agent policy compiler that proves contradictions in Z3 SMT, negotiates repairs, and serves a <10ms Proof-Carrying API.
-- **Public GitHub Repository URL:** `https://github.com/Dotman-Bei/axiomforge` *(currently private — MUST flip Public at Step 3 before deadline)*
+- **Public GitHub Repository URL:** `https://github.com/Dotman-Bei/axiomforge` *(PUBLIC — verified logged-out HTTP 200 on 2026-12-23)*
 - **Live Deployed URL (Incognito-Tested):** `https://axiomforge.51-20-253-44.sslip.io` *(24/7 HTTPS, verified incognito 2026-12-23)*
 - **Technical Walkthrough Video (YouTube or Vimeo, Public or Unlisted, 2–4 min):** `https://youtu.be/DMIvWty4GEY` *(Unlisted, 2:58, verified logged-out 2026-12-23)*
 - **Thumbnail / Cover Screenshot:** `docs/design/build/landing-desktop.png`
@@ -21,7 +21,7 @@
 ## Pre-Submission Compliance Checklist (Verbatim Zyrelyx `/resources` & `/rules`)
 
 - [x] **Incognito Live-URL Verification:** Opened `https://axiomforge.51-20-253-44.sslip.io` in a fresh incognito/private browser window; confirmed `/` and `/app` render with **zero login wall**, **zero console/CORS errors**, and end-to-end Deal-Desk preset audit → Auto-Repair & Prove → `1.776 ms` `/decide` succeeded cleanly (`scripts/smoke_e2e.py --base-url https://axiomforge.51-20-253-44.sslip.io` passed with `"certified_safe": true`).
-- [ ] **Repository Public & Working `README.md`:** Confirm `https://github.com/Dotman-Bei/axiomforge` is **Public** (pending Gate 6 flip); `README.md` post-build links resolved and complete third-party disclosures verified (`R5-agent-ai v1` schema `PASS`).
+- [x] **Repository Public & Working `README.md`:** Confirmed `https://github.com/Dotman-Bei/axiomforge` is **Public** (logged-out HTTP 200, `private: False`); `README.md` post-build links resolved, cover image HTTP 200, and complete third-party disclosures verified (`R5-agent-ai v1` schema `PASS`).
 - [x] **Demo Video Visibility & Length:** Confirm YouTube/Vimeo video is **Public** or **Unlisted** (not Private), duration strictly **2–4 minutes**, showing real live end-to-end execution (no mockups or fabricated traces). *(Verified 2026-12-23: `https://youtu.be/DMIvWty4GEY` — Unlisted, 2:58 / 178s, `playability: "OK"`, `isPrivate: false` logged-out)*
 - [ ] **Original Build Window:** Confirm all core application code, agent orchestration logic, Z3 compiler/verifier, and UI were written during Dec 1 – Dec 31, 2026.
 - [ ] **Eligibility Check:** Confirm student-status & jurisdiction eligibility (per Devpost Overview sidebar) or written organizer confirmation from `zyrelyx@gmail.com`.

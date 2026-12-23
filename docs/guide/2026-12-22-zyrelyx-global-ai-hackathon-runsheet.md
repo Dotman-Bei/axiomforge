@@ -11,7 +11,7 @@
 - **Judging Rubric:** `35%` Technical Architecture · `25%` Innovation · `25%` Real-World Utility & Scalability · `15%` Execution & Demo Clarity.
 
 ## Canonical Repo & Live Deliverables
-- **Repo:** `Dotman-Bei/axiomforge` *(private — Gate 6 flips **public** in Step `3b`)*
+- **Repo:** `Dotman-Bei/axiomforge` *(PUBLIC — verified logged-out HTTP 200 at Gate 6)*
 - **URL:** https://github.com/Dotman-Bei/axiomforge
 - **Live Production URL:** **`https://axiomforge.51-20-253-44.sslip.io`** *(24/7 systemd + Nginx + Let's Encrypt HTTPS, V1 UI synced `867dd9b`, `1.776ms` Z3 proof `afc5a3a`, zero cold starts, zero console/CORS errors)*
 - **Demo Video (Unlisted YouTube, 2:58, logged-out verified):** **`https://youtu.be/DMIvWty4GEY`** *(Emmanuel Bamigboye `@Heisbei_`, `-14.6 LUFS`, zero silences >= 1.0s, `bf43969`)*
@@ -37,5 +37,5 @@ Launch **Step `3b` (`/gate-concierge`, `MODE: closing`)** in a fresh Antigravity
 - [x] Gate 5A: Live server `.env` pinned to high-RPD `GEMINI_MODEL=gemini-3.5-flash-lite` + `GROQ_MODEL=openai/gpt-oss-120b` & all 3 preset caches warmed (`cache_entries: 3`).
 - [x] Gate 5B: All `TBD-post-build:` markers resolved in `README.md` and `docs/gates/submission-draft.md` (`R5-agent-ai v1` schema `PASS`).
 - [x] Gate 5C: Non-secret internal VPS probe metadata scrubbed from `docs/gates/2026-12-23-gate-ledger.md` and this runsheet (git-history audit reported; awaiting user decision before Gate 6).
-- [ ] Gate 6: Flip `Dotman-Bei/axiomforge` **Public** + verify logged-out repo & `README.md`.
+- [x] Gate 6: `Dotman-Bei/axiomforge` flipped **Public** & verified logged-out HTTP 200 + rendered `README.md`.
 - [ ] Gate 7–8: Devpost **Fill & Save Draft** → review → **Final Submit** (+ student-eligibility attestation).
