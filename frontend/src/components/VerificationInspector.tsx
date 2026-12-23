@@ -113,12 +113,50 @@ export function VerificationInspector({
     return (
       <section id="panel-verification" className="wb-panel" aria-label="Verification Scorecard">
         <div className="wb-panel__header">
-          <h2 className="wb-panel__title">03 · Verification Scorecard &amp; Clause Evidence</h2>
+          <h2 className="wb-panel__title">
+            <span className="wb-panel__idx">03</span> · Verification Scorecard &amp; Clause Evidence
+          </h2>
           <span className="status-pill">AWAITING AUDIT</span>
         </div>
         <div className="wb-panel__body">
-          <div className="mono-data" style={{ color: 'var(--text-muted)' }}>
-            Run an audit to execute all four Z3 SMT proofs and inspect verbatim clause evidence.
+          <div className="wb-empty-state">
+            <p className="wb-empty-state__copy">
+              Run an audit to execute all four Z3 SMT proofs and inspect verbatim clause evidence.
+            </p>
+            <div className="wb-readiness-grid wb-readiness-grid--4">
+              <div className="wb-readiness-card">
+                <div className="wb-readiness-card__top">
+                  <span className="wb-readiness-card__idx">PROOF 01</span>
+                  <span className="wb-readiness-card__tag">ARMED</span>
+                </div>
+                <span className="wb-readiness-card__title">Contradictions</span>
+                <span className="wb-readiness-card__meta">Same-tier collisions &amp; UNSAT cores</span>
+              </div>
+              <div className="wb-readiness-card">
+                <div className="wb-readiness-card__top">
+                  <span className="wb-readiness-card__idx">PROOF 02</span>
+                  <span className="wb-readiness-card__tag">ARMED</span>
+                </div>
+                <span className="wb-readiness-card__title">Coverage Gaps</span>
+                <span className="wb-readiness-card__meta">Exhaustive domain negation scan</span>
+              </div>
+              <div className="wb-readiness-card">
+                <div className="wb-readiness-card__top">
+                  <span className="wb-readiness-card__idx">PROOF 03</span>
+                  <span className="wb-readiness-card__tag">ARMED</span>
+                </div>
+                <span className="wb-readiness-card__title">Shadowed Rules</span>
+                <span className="wb-readiness-card__meta">Priority masking &amp; dead rules</span>
+              </div>
+              <div className="wb-readiness-card">
+                <div className="wb-readiness-card__top">
+                  <span className="wb-readiness-card__idx">PROOF 04</span>
+                  <span className="wb-readiness-card__tag">ARMED</span>
+                </div>
+                <span className="wb-readiness-card__title">Safety Invariants</span>
+                <span className="wb-readiness-card__meta">Exact Decimal ⇄ z3.RealVal guard</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -131,7 +169,8 @@ export function VerificationInspector({
     <section id="panel-verification" className="wb-panel" aria-label="Verification Scorecard">
       <div className="wb-panel__header">
         <h2 className="wb-panel__title">
-          03 · Verification Scorecard &amp; Clause Evidence (v{activeVersion.version_num})
+          <span className="wb-panel__idx">03</span> · Verification Scorecard &amp; Clause Evidence (v
+          {activeVersion.version_num})
         </h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <span className="mono-label">

@@ -117,7 +117,7 @@ export function DecisionAndAblationPanel({
     >
       <div className="wb-panel__header">
         <h2 className="wb-panel__title">
-          05 · Proof-Carrying Decision API &amp; Parallel Ablation Bench
+          <span className="wb-panel__idx">05</span> · Proof-Carrying Decision API &amp; Parallel Ablation Bench
         </h2>
         <div className="wb-tab-bar" role="tablist" aria-label="Evaluation tools">
           <button
@@ -143,9 +143,33 @@ export function DecisionAndAblationPanel({
 
       <div className="wb-panel__body">
         {!activeVersion ? (
-          <div className="mono-data" style={{ color: 'var(--text-muted)' }}>
-            Complete an audit first to unlock schema-driven /decide testing and parallel
-            Raw-LLM vs. Z3 ablation.
+          <div className="wb-empty-state">
+            <p className="wb-empty-state__copy">
+              Complete an audit first to unlock schema-driven /decide testing and parallel
+              Raw-LLM vs. Z3 ablation.
+            </p>
+            <div className="wb-readiness-grid wb-readiness-grid--2">
+              <div className="wb-readiness-card">
+                <div className="wb-readiness-card__top">
+                  <span className="wb-readiness-card__idx">POST /DECIDE</span>
+                  <span className="wb-readiness-card__tag">ZERO-LLM READY</span>
+                </div>
+                <span className="wb-readiness-card__title">Deterministic Decision Engine</span>
+                <span className="wb-readiness-card__meta">
+                  Schema-typed inputs · exact Decimal ⇄ z3.RealVal · SHA-256 proof witness &amp; curl
+                </span>
+              </div>
+              <div className="wb-readiness-card">
+                <div className="wb-readiness-card__top">
+                  <span className="wb-readiness-card__idx">POST /ABLATE</span>
+                  <span className="wb-readiness-card__tag">BENCH READY</span>
+                </div>
+                <span className="wb-readiness-card__title">Raw-LLM vs. Z3 Ablation Harness</span>
+                <span className="wb-readiness-card__meta">
+                  Concurrent adversarial edge-case comparison measuring agreement &amp; latency speedup
+                </span>
+              </div>
+            </div>
           </div>
         ) : activeTab === 'decide' ? (
           <>

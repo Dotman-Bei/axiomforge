@@ -25,7 +25,9 @@ export function PolicyIntakePanel({
   return (
     <section id="panel-intake" className="wb-panel" aria-label="Policy Intake and Controls">
       <div className="wb-panel__header">
-        <h2 className="wb-panel__title">01 · Policy Intake &amp; Controls</h2>
+        <h2 className="wb-panel__title">
+          <span className="wb-panel__idx">01</span> · Policy Intake &amp; Controls
+        </h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <button
             type="button"

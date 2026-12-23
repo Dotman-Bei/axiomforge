@@ -81,7 +81,7 @@ export function MediationPanel({ workspace, byok }: MediationPanelProps) {
     >
       <div className="wb-panel__header">
         <h2 className="wb-panel__title">
-          04 · Autonomous Mediation, Redline Diff &amp; Formal Certificate
+          <span className="wb-panel__idx">04</span> · Autonomous Mediation, Redline Diff &amp; Formal Certificate
         </h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <button
@@ -152,10 +152,40 @@ export function MediationPanel({ workspace, byok }: MediationPanelProps) {
         )}
 
         {redlines.length === 0 ? (
-          <div className="mono-data" style={{ color: 'var(--text-muted)' }}>
-            {activeVersion?.status === 'CERTIFIED_SAFE'
-              ? 'Policy certified safe with zero clause edits required.'
-              : 'Trigger "Auto-Repair & Prove" on an UNSAFE policy to generate Z3-verified clause redlines.'}
+          <div className="wb-empty-state">
+            <p className="wb-empty-state__copy">
+              {activeVersion?.status === 'CERTIFIED_SAFE'
+                ? 'Policy certified safe with zero clause edits required.'
+                : 'Trigger "Auto-Repair & Prove" on an UNSAFE policy to generate Z3-verified clause redlines.'}
+            </p>
+            {activeVersion?.status !== 'CERTIFIED_SAFE' && (
+              <div className="wb-readiness-grid wb-readiness-grid--3">
+                <div className="wb-readiness-card">
+                  <div className="wb-readiness-card__top">
+                    <span className="wb-readiness-card__idx">STEP 01</span>
+                    <span className="wb-readiness-card__tag wb-readiness-card__tag--standby">GATE</span>
+                  </div>
+                  <span className="wb-readiness-card__title">Isolate UNSAT Cores</span>
+                  <span className="wb-readiness-card__meta">Target exact conflicting &amp; shadowed clauses</span>
+                </div>
+                <div className="wb-readiness-card">
+                  <div className="wb-readiness-card__top">
+                    <span className="wb-readiness-card__idx">STEP 02</span>
+                    <span className="wb-readiness-card__tag wb-readiness-card__tag--standby">LOOP</span>
+                  </div>
+                  <span className="wb-readiness-card__title">Z3-Gated Redlines</span>
+                  <span className="wb-readiness-card__meta">Structured MODIFY / ADD / PRUNE diffs</span>
+                </div>
+                <div className="wb-readiness-card">
+                  <div className="wb-readiness-card__top">
+                    <span className="wb-readiness-card__idx">STEP 03</span>
+                    <span className="wb-readiness-card__tag">EXPORT</span>
+                  </div>
+                  <span className="wb-readiness-card__title">Proof Certificate (.json)</span>
+                  <span className="wb-readiness-card__meta">Minted only when all 4 proofs hit 0 defects</span>
+                </div>
+              </div>
+            )}
           </div>
         ) : (
           <div className="wb-redline-list">

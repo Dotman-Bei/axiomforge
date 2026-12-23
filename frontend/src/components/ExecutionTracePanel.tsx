@@ -33,7 +33,9 @@ export function ExecutionTracePanel({ workspace, byok }: ExecutionTracePanelProp
   return (
     <section id="panel-trace" className="wb-panel" aria-label="Live Multi-Agent Execution Trace">
       <div className="wb-panel__header">
-        <h2 className="wb-panel__title">02 · Multi-Agent Execution Trace (SSE)</h2>
+        <h2 className="wb-panel__title">
+          <span className="wb-panel__idx">02</span> · Multi-Agent Execution Trace (SSE)
+        </h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           {workspace.activeRun && (
             <span className="mono-label">
@@ -72,9 +74,45 @@ export function ExecutionTracePanel({ workspace, byok }: ExecutionTracePanelProp
         )}
 
         {checkpoints.length === 0 && events.length === 0 ? (
-          <div className="mono-data" style={{ color: 'var(--text-muted)' }}>
-            No execution checkpoints yet. Click &ldquo;Audit Policy&rdquo; to stream
-            ClauseExtractor -&gt; Formalizer -&gt; AdversarialVerifier checkpoints live.
+          <div className="wb-empty-state">
+            <p className="wb-empty-state__copy">
+              No execution checkpoints yet. Click &ldquo;Audit Policy&rdquo; to stream
+              ClauseExtractor -&gt; Formalizer -&gt; AdversarialVerifier checkpoints live.
+            </p>
+            <div className="wb-readiness-grid wb-readiness-grid--4">
+              <div className="wb-readiness-card">
+                <div className="wb-readiness-card__top">
+                  <span className="wb-readiness-card__idx">NODE 01</span>
+                  <span className="wb-readiness-card__tag wb-readiness-card__tag--standby">STANDBY</span>
+                </div>
+                <span className="wb-readiness-card__title">ClauseExtractor</span>
+                <span className="wb-readiness-card__meta">Verbatim spans + typed fields</span>
+              </div>
+              <div className="wb-readiness-card">
+                <div className="wb-readiness-card__top">
+                  <span className="wb-readiness-card__idx">NODE 02</span>
+                  <span className="wb-readiness-card__tag wb-readiness-card__tag--standby">STANDBY</span>
+                </div>
+                <span className="wb-readiness-card__title">Formalizer</span>
+                <span className="wb-readiness-card__meta">PolicyIR AST + bounded self-heal</span>
+              </div>
+              <div className="wb-readiness-card">
+                <div className="wb-readiness-card__top">
+                  <span className="wb-readiness-card__idx">NODE 03</span>
+                  <span className="wb-readiness-card__tag">Z3 ARMED</span>
+                </div>
+                <span className="wb-readiness-card__title">AdversarialVerifier</span>
+                <span className="wb-readiness-card__meta">4 SMT proofs + UNSAT cores</span>
+              </div>
+              <div className="wb-readiness-card">
+                <div className="wb-readiness-card__top">
+                  <span className="wb-readiness-card__idx">NODE 04</span>
+                  <span className="wb-readiness-card__tag wb-readiness-card__tag--standby">ON UNSAFE</span>
+                </div>
+                <span className="wb-readiness-card__title">PolicyMediator</span>
+                <span className="wb-readiness-card__meta">Z3-gated clause redline loop</span>
+              </div>
+            </div>
           </div>
         ) : (
           <>

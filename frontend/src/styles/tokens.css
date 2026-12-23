@@ -52,6 +52,12 @@
   /* Motion */
   --ease-tech: cubic-bezier(0.2, 0, 0, 1);
   --dur-fast: 150ms;
+
+  /* Atmospheric depth & architectural hairline textures */
+  --glow-emerald-soft: rgba(0, 216, 146, 0.085);
+  --glow-emerald-faint: rgba(0, 216, 146, 0.045);
+  --grid-dot: rgba(157, 158, 159, 0.14);
+  --grid-line: rgba(31, 33, 36, 0.8);
 }
 
 *,

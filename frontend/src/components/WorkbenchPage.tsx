@@ -106,6 +106,10 @@ export function WorkbenchPage({
         </div>
 
         <div className="wb-topbar__right">
+          <span className="wb-topbar__engine">
+            <span className="status-dot" style={{ color: 'var(--accent)' }} />
+            4 Z3 PROOFS ARMED · ZERO-LLM /DECIDE
+          </span>
           <span className={stateBadge.pill}>
             <span className={`status-dot ${stateBadge.pulse ? 'status-dot--pulse' : ''}`} />
             {stateBadge.label}
@@ -124,24 +128,39 @@ export function WorkbenchPage({
         <aside className="wb-rail" aria-label="Workbench navigation">
           <nav className="wb-rail__nav">
             <a href="#panel-intake" className="wb-rail__link">
-              <span>01 Intake</span>
-              <span>{workspace.presets.length}</span>
+              <span className="wb-rail__link-label">
+                <span className="wb-rail__idx">01</span>
+                <span>Intake</span>
+              </span>
+              <span className="wb-rail__count">{workspace.presets.length}</span>
             </a>
             <a href="#panel-trace" className="wb-rail__link">
-              <span>02 Trace</span>
-              <span>{workspace.activeRun?.checkpoints.length ?? 0}</span>
+              <span className="wb-rail__link-label">
+                <span className="wb-rail__idx">02</span>
+                <span>Trace</span>
+              </span>
+              <span className="wb-rail__count">{workspace.activeRun?.checkpoints.length ?? 0}</span>
             </a>
             <a href="#panel-verification" className="wb-rail__link">
-              <span>03 Proofs</span>
-              <span>{defectCount !== null ? defectCount : '—'}</span>
+              <span className="wb-rail__link-label">
+                <span className="wb-rail__idx">03</span>
+                <span>Proofs</span>
+              </span>
+              <span className="wb-rail__count">{defectCount !== null ? defectCount : '—'}</span>
             </a>
             <a href="#panel-mediation" className="wb-rail__link">
-              <span>04 Mediation</span>
-              <span>{workspace.activeVersion?.redline_diffs.length ?? 0}</span>
+              <span className="wb-rail__link-label">
+                <span className="wb-rail__idx">04</span>
+                <span>Mediation</span>
+              </span>
+              <span className="wb-rail__count">{workspace.activeVersion?.redline_diffs.length ?? 0}</span>
             </a>
             <a href="#panel-decide" className="wb-rail__link">
-              <span>05 Decide &amp; Ablate</span>
-              <span>{decision.result ? 'OK' : '—'}</span>
+              <span className="wb-rail__link-label">
+                <span className="wb-rail__idx">05</span>
+                <span>Decide &amp; Ablate</span>
+              </span>
+              <span className="wb-rail__count">{decision.result ? 'OK' : '—'}</span>
             </a>
           </nav>
 
@@ -156,12 +175,33 @@ export function WorkbenchPage({
                     ? 'wb-preset-btn--active'
                     : ''
                 }`}
-                style={{ textAlign: 'left' }}
+                style={{ textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}
                 onClick={() => workspace.selectPreset(preset.preset_key)}
               >
-                {preset.preset_key}
+                <span>{preset.preset_key}</span>
+                <span style={{ color: 'var(--text-muted)', fontSize: 10 }}>{preset.clause_count}c</span>
               </button>
             ))}
+          </div>
+
+          <div className="wb-rail__status-card" aria-label="Engine structural readiness">
+            <span className="mono-label">RUNTIME SPECIFICATION</span>
+            <div className="wb-rail__status-row">
+              <span>Z3 Proofs</span>
+              <strong>4 ARMED</strong>
+            </div>
+            <div className="wb-rail__status-row">
+              <span>/decide Path</span>
+              <strong>ZERO-LLM</strong>
+            </div>
+            <div className="wb-rail__status-row">
+              <span>Numeric Parity</span>
+              <strong>DECIMAL</strong>
+            </div>
+            <div className="wb-rail__status-row">
+              <span>Compiler</span>
+              <strong>NO EXEC/EVAL</strong>
+            </div>
           </div>
         </aside>
 

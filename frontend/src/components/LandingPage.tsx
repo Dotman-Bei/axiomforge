@@ -1,6 +1,18 @@
 // frontend/src/components/LandingPage.tsx
 import { useState, type MouseEvent } from 'react';
 import type { PolicyPreset } from '../types/api';
+import {
+  AblationBarsSchematic,
+  ContradictionSchematic,
+  CoverageGapSchematic,
+  DeterministicLatticeSchematic,
+  MediationDiffSchematic,
+  ProbabilisticDriftSchematic,
+  ProofTreeSchematic,
+  SafetyInvariantSchematic,
+  SelfHealSchematic,
+  ShadowedRuleSchematic,
+} from './TechnicalSchematics';
 import '../styles/landing.css';
 
 export interface LandingPageProps {
@@ -54,7 +66,7 @@ const TERMINAL_SNIPPETS: Record<TerminalTab, string> = {
 }`,
   dag: `DAG CHECKPOINT LOG (SQLite WAL · Zero exec/eval)
 seq=01  node_started          ClauseExtractor       attempt=1
-seq=02  node_completed        ClauseExtractor       gemini-2.5-flash
+seq=02  node_completed        ClauseExtractor       gemini-3.5-flash-lite
 seq=03  node_retry            Formalizer            diagnostic=unknown_field
 seq=04  verification_complete AdversarialVerifier   CERTIFIED_SAFE`,
 };
@@ -72,6 +84,15 @@ const MATRIX_PATTERN: readonly (readonly number[])[] = [
   [2, 1, 2, 0, 1],
   [1, 2, 0, 1, 2],
   [0, 1, 2, 2, 1],
+];
+
+const WAL_STAGES: readonly { idx: string; table: string }[] = [
+  { idx: '01', table: 'policies' },
+  { idx: '02', table: 'policy_versions' },
+  { idx: '03', table: 'runs' },
+  { idx: '04', table: 'run_checkpoints' },
+  { idx: '05', table: 'run_events (SSE)' },
+  { idx: '06', table: 'decision_audit_log' },
 ];
 
 export function LandingPage({ presets, onNavigate }: LandingPageProps) {
@@ -233,8 +254,11 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
                 </div>
               </div>
 
-              <div className="af-hero-schematic" aria-label="Neuro-symbolic verification pipeline">
-                <div className="af-hero-schematic__head">
+              {/* Oxide-grade focal hardware monolith stage + crisp telemetry chips */}
+              <div className="af-hero-stage" aria-label="Neuro-symbolic verification pipeline">
+                <div className="af-hero-stage__backdrop" aria-hidden="true" />
+
+                <div className="af-hero-stage__head">
                   <span className="mono-label">SYSTEM PIPELINE · NEURO-SYMBOLIC DAG</span>
                   <span className="status-pill status-pill--success">
                     <span className="status-dot" />
@@ -242,53 +266,53 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
                   </span>
                 </div>
 
-                <div className="af-dag-flow">
-                  <div className="af-dag-node">
-                    <div>
-                      <div className="af-dag-node__title">01 · ClauseExtractor</div>
-                      <div className="af-dag-node__meta">Verbatim char spans + typed domain fields</div>
-                    </div>
-                    <span className="status-pill">JSON IR</span>
-                  </div>
-                  <div className="af-dag-node">
-                    <div>
-                      <div className="af-dag-node__title">02 · Formalizer (Self-Heal)</div>
-                      <div className="af-dag-node__meta">AST compilation + compiler diagnostic loop</div>
-                    </div>
-                    <span className="status-pill">REALVAL</span>
-                  </div>
-                  <div className="af-dag-node">
-                    <div>
-                      <div className="af-dag-node__title">03 · AdversarialVerifier</div>
-                      <div className="af-dag-node__meta">4 formal Z3 proofs + minimal UNSAT cores</div>
-                    </div>
-                    <span className="status-pill status-pill--warning">Z3 SMT</span>
-                  </div>
-                  <div className="af-dag-node af-dag-node--verified">
-                    <div>
-                      <div className="af-dag-node__title">04 · PolicyMediator &amp; /decide</div>
-                      <div className="af-dag-node__meta">Z3-gated clause redlines + proof-carrying API</div>
-                    </div>
-                    <span className="status-pill status-pill--success">&lt; 10MS</span>
-                  </div>
+                <div className="af-hero-stage__media">
+                  <img
+                    src="/hero-monolith.png"
+                    alt="AxiomForge anodized obsidian Z3 formal-verification monolith"
+                    className="af-hero-stage__img"
+                    width={1152}
+                    height={864}
+                  />
                 </div>
 
-                <div className="af-hero-schematic__matrix">
-                  <div className="af-metric-cell">
-                    <span className="af-metric-cell__val">0</span>
-                    <span className="af-metric-cell__key">Conflicts</span>
+                <div className="af-hero-stage__overlay">
+                  <div className="af-dag-strip" aria-label="Four-stage neuro-symbolic pipeline">
+                    <div className="af-dag-chip">
+                      <span className="af-dag-chip__idx">01 · EXTRACT</span>
+                      <span className="af-dag-chip__name">ClauseExtractor</span>
+                    </div>
+                    <div className="af-dag-chip">
+                      <span className="af-dag-chip__idx">02 · COMPILE</span>
+                      <span className="af-dag-chip__name">Formalizer</span>
+                    </div>
+                    <div className="af-dag-chip">
+                      <span className="af-dag-chip__idx">03 · PROVE</span>
+                      <span className="af-dag-chip__name">Z3 Verifier</span>
+                    </div>
+                    <div className="af-dag-chip af-dag-chip--active">
+                      <span className="af-dag-chip__idx">04 · DECIDE</span>
+                      <span className="af-dag-chip__name">Mediator &lt;10ms</span>
+                    </div>
                   </div>
-                  <div className="af-metric-cell">
-                    <span className="af-metric-cell__val">0</span>
-                    <span className="af-metric-cell__key">Gaps</span>
-                  </div>
-                  <div className="af-metric-cell">
-                    <span className="af-metric-cell__val">0</span>
-                    <span className="af-metric-cell__key">Shadowed</span>
-                  </div>
-                  <div className="af-metric-cell">
-                    <span className="af-metric-cell__val">0</span>
-                    <span className="af-metric-cell__key">Breaches</span>
+
+                  <div className="af-hero-stage__matrix">
+                    <div className="af-metric-cell">
+                      <span className="af-metric-cell__val">0</span>
+                      <span className="af-metric-cell__key">Conflicts</span>
+                    </div>
+                    <div className="af-metric-cell">
+                      <span className="af-metric-cell__val">0</span>
+                      <span className="af-metric-cell__key">Gaps</span>
+                    </div>
+                    <div className="af-metric-cell">
+                      <span className="af-metric-cell__val">0</span>
+                      <span className="af-metric-cell__key">Shadowed</span>
+                    </div>
+                    <div className="af-metric-cell">
+                      <span className="af-metric-cell__val">0</span>
+                      <span className="af-metric-cell__key">Breaches</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -331,29 +355,49 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
 
             <div className="af-asymmetric-band">
               <div className="af-surface-card">
-                <span className="mono-label">CERTIFICATION PREDICATE</span>
-                <div className="af-mini-console" style={{ marginTop: 12 }}>
-                  <div>contradictions == 0</div>
-                  <div>coverage_gaps  == 0</div>
-                  <div>shadowed_rules == 0</div>
-                  <div>inv_breaches   == 0</div>
-                  <div className="af-terminal__accent" style={{ marginTop: 8 }}>
-                    =&gt; status = CERTIFIED_SAFE
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                  <span className="mono-label">CERTIFICATION PREDICATE</span>
+                  <span className="status-pill status-pill--success">UNSAT GATE</span>
+                </div>
+                <div className="af-predicate-rows">
+                  <div className="af-predicate-row">
+                    <span>contradictions == 0</span>
+                    <span className="af-terminal__accent">PASS</span>
+                  </div>
+                  <div className="af-predicate-row">
+                    <span>coverage_gaps == 0</span>
+                    <span className="af-terminal__accent">PASS</span>
+                  </div>
+                  <div className="af-predicate-row">
+                    <span>shadowed_rules == 0</span>
+                    <span className="af-terminal__accent">PASS</span>
+                  </div>
+                  <div className="af-predicate-row">
+                    <span>inv_breaches == 0</span>
+                    <span className="af-terminal__accent">PASS</span>
+                  </div>
+                  <div className="af-predicate-row af-predicate-row--pass">
+                    <span>=&gt; status = CERTIFIED_SAFE</span>
+                    <span>SIGNED</span>
                   </div>
                 </div>
               </div>
 
-              <div className="af-surface-card">
-                <span className="mono-label">SQLITE WAL EVENT-SOURCED EXECUTION</span>
-                <p style={{ color: 'var(--text-secondary)', marginTop: 10, marginBottom: 14 }}>
-                  Every agent transition commits a durable checkpoint before streaming SSE
-                  events. Cache replays expose full provenance with one-click fresh bypass.
-                </p>
-                <div className="af-mini-console">
-                  <code>
-                    policies -&gt; policy_versions -&gt; runs -&gt; run_checkpoints -&gt;
-                    run_events (SSE) -&gt; decision_audit_log
-                  </code>
+              <div className="af-surface-card af-surface-card--grid">
+                <div>
+                  <span className="mono-label">SQLITE WAL EVENT-SOURCED EXECUTION</span>
+                  <p style={{ color: 'var(--text-secondary)', marginTop: 10, marginBottom: 0, maxWidth: '58ch' }}>
+                    Every agent transition commits a durable checkpoint before streaming SSE
+                    events. Cache replays expose full provenance with one-click fresh bypass.
+                  </p>
+                </div>
+                <div className="af-wal-chain">
+                  {WAL_STAGES.map((stage) => (
+                    <div key={stage.idx} className="af-wal-node">
+                      <span>STAGE {stage.idx}</span>
+                      {stage.table}
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -361,7 +405,7 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
         </section>
 
         {/* 4. 4-Column Telemetry Proof Pillars */}
-        <section id="proofs" className="af-section af-section--alt">
+        <section id="proofs" className="af-section af-section--grid">
           <div className="af-container">
             <h2 className="af-section-title">
               Four formal Z3 proofs over every policy version.
@@ -371,21 +415,10 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
               <article className="af-pillar">
                 <div className="af-pillar__head">
                   <span>01 CONTRADICTIONS</span>
-                  <span>-&gt;</span>
+                  <span className="af-pillar__arrow">-&gt;</span>
                 </div>
                 <div className="af-pillar__viz">
-                  <div className="af-bar-row">
-                    <span>TIER 50</span>
-                    <div className="af-bar-track">
-                      <div className="af-bar-fill af-bar-fill--danger" style={{ width: '82%' }} />
-                    </div>
-                  </div>
-                  <div className="af-bar-row">
-                    <span>CORE</span>
-                    <div className="af-bar-track">
-                      <div className="af-bar-fill" style={{ width: '100%' }} />
-                    </div>
-                  </div>
+                  <ContradictionSchematic />
                 </div>
                 <ul className="af-spec-list">
                   <li>
@@ -403,21 +436,10 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
               <article className="af-pillar">
                 <div className="af-pillar__head">
                   <span>02 COVERAGE GAPS</span>
-                  <span>-&gt;</span>
+                  <span className="af-pillar__arrow">-&gt;</span>
                 </div>
                 <div className="af-pillar__viz">
-                  <div className="af-bar-row">
-                    <span>DOMAIN</span>
-                    <div className="af-bar-track">
-                      <div className="af-bar-fill" style={{ width: '74%' }} />
-                    </div>
-                  </div>
-                  <div className="af-bar-row">
-                    <span>UNMATCH</span>
-                    <div className="af-bar-track">
-                      <div className="af-bar-fill af-bar-fill--warning" style={{ width: '26%' }} />
-                    </div>
-                  </div>
+                  <CoverageGapSchematic />
                 </div>
                 <ul className="af-spec-list">
                   <li>
@@ -435,21 +457,10 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
               <article className="af-pillar">
                 <div className="af-pillar__head">
                   <span>03 SHADOWED RULES</span>
-                  <span>-&gt;</span>
+                  <span className="af-pillar__arrow">-&gt;</span>
                 </div>
                 <div className="af-pillar__viz">
-                  <div className="af-bar-row">
-                    <span>PRIO 90</span>
-                    <div className="af-bar-track">
-                      <div className="af-bar-fill" style={{ width: '90%' }} />
-                    </div>
-                  </div>
-                  <div className="af-bar-row">
-                    <span>DEAD</span>
-                    <div className="af-bar-track">
-                      <div className="af-bar-fill af-bar-fill--warning" style={{ width: '38%' }} />
-                    </div>
-                  </div>
+                  <ShadowedRuleSchematic />
                 </div>
                 <ul className="af-spec-list">
                   <li>
@@ -467,21 +478,10 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
               <article className="af-pillar">
                 <div className="af-pillar__head">
                   <span>04 SAFETY INVARIANTS</span>
-                  <span>-&gt;</span>
+                  <span className="af-pillar__arrow">-&gt;</span>
                 </div>
                 <div className="af-pillar__viz">
-                  <div className="af-bar-row">
-                    <span>INV1</span>
-                    <div className="af-bar-track">
-                      <div className="af-bar-fill af-bar-fill--danger" style={{ width: '64%' }} />
-                    </div>
-                  </div>
-                  <div className="af-bar-row">
-                    <span>GUARD</span>
-                    <div className="af-bar-track">
-                      <div className="af-bar-fill" style={{ width: '100%' }} />
-                    </div>
-                  </div>
+                  <SafetyInvariantSchematic />
                 </div>
                 <ul className="af-spec-list">
                   <li>
@@ -510,6 +510,9 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
               <div className="af-compare-col">
                 <span className="mono-label">BASELINE · PROBABILISTIC</span>
                 <h3>Raw LLM policy guessing</h3>
+                <div className="af-compare-viz">
+                  <ProbabilisticDriftSchematic />
+                </div>
                 <ul className="af-spec-list">
                   <li>
                     <strong>Probabilistic drift:</strong> identical inputs can flip verdicts
@@ -533,6 +536,9 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
               <div className="af-compare-col af-compare-col--accent">
                 <span className="mono-label">AXIOMFORGE · NEURO-SYMBOLIC</span>
                 <h3>Z3-certified policy compilation</h3>
+                <div className="af-compare-viz">
+                  <DeterministicLatticeSchematic />
+                </div>
                 <ul className="af-spec-list">
                   <li>
                     <strong>Deterministic AST compiler:</strong> LLMs author structured IR
@@ -566,72 +572,64 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
             <div className="af-bento">
               <div className="af-bento-card">
                 <div>
+                  <span className="af-bento-card__index">01 · COMPILER SELF-HEAL</span>
                   <h3>Bounded self-healing formalizer</h3>
                   <p>
                     Compiler diagnostics catch type, bound, and clause mismatches and feed
                     structured fixes back into bounded retry attempts.
                   </p>
                 </div>
-                <div className="af-mini-console">
-                  <div>Attempt 1 -&gt; E_UNKNOWN_FIELD (retrying)</div>
-                  <div className="af-terminal__accent">
-                    Attempt 2 -&gt; 0 diagnostics · PolicyIR valid
-                  </div>
+                <div className="af-bento__viz">
+                  <SelfHealSchematic />
                 </div>
               </div>
 
-              <div className="af-bento-card">
+              <div className="af-bento-card af-bento-card--emerald">
                 <div>
+                  <span className="af-bento-card__index">02 · PROOF-CARRYING RUNTIME</span>
                   <h3>Sub-10ms proof-carrying /decide API</h3>
                   <p>
                     Execute exact Decimal runtime evaluation with an in-process Z3 point
                     witness and copyable curl commands.
                   </p>
                 </div>
-                <div className="af-mini-console">
-                  <div>POST /api/v1/policies/:id/decide</div>
-                  <div className="af-terminal__accent">
-                    DECIDED · z3_verified=true · 2.1ms
-                  </div>
+                <div className="af-bento__viz">
+                  <ProofTreeSchematic />
                 </div>
               </div>
 
               <div className="af-bento-card">
                 <div>
+                  <span className="af-bento-card__index">03 · CLAUSE REDLINE MEDIATOR</span>
                   <h3>Autonomous clause-level mediation</h3>
                   <p>
                     PolicyMediator repairs contradictions, closes gaps, prunes shadowed
                     rules, and mints a downloadable FormalProofCertificate JSON.
                   </p>
                 </div>
-                <div className="af-mini-console">
-                  <div>[MODIFY C4]  align tier priority 50 -&gt; 80</div>
-                  <div className="af-terminal__accent">
-                    [PRUNE  C11] dead rule removed · 4 -&gt; 0 defects
-                  </div>
+                <div className="af-bento__viz">
+                  <MediationDiffSchematic />
                 </div>
               </div>
 
-              <div className="af-bento-card">
+              <div className="af-bento-card af-bento-card--emerald">
                 <div>
+                  <span className="af-bento-card__index">04 · LIVE BENCHMARK HARNESS</span>
                   <h3>Parallel Raw-LLM vs. Z3 ablation bench</h3>
                   <p>
                     Benchmark live Raw-LLM verdicts concurrently against AxiomForge&apos;s Z3
                     engine on adversarial edge cases in a single round-trip.
                   </p>
                 </div>
-                <div className="af-mini-console">
-                  <div>Raw LLM avg: 840ms · Z3 Engine avg: 2.3ms</div>
-                  <div className="af-terminal__accent">
-                    Measured speedup: 365x · exact invariant parity
-                  </div>
+                <div className="af-bento__viz">
+                  <AblationBarsSchematic />
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 7. FIG. 1 Full-Width Web Console Showcase */}
+        {/* 7. FIG. 1 Layered Overlapping Web Console Showcase */}
         <section id="console" className="af-section">
           <div className="af-container">
             <div
@@ -641,7 +639,7 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
                 alignItems: 'baseline',
                 justifyContent: 'space-between',
                 gap: 12,
-                marginBottom: 16,
+                marginBottom: 18,
               }}
             >
               <span className="mono-label">FIG. 1 · AXIOMFORGE VERIFICATION WORKBENCH</span>
@@ -650,69 +648,92 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
               </a>
             </div>
 
-            <div className="af-fig-frame">
-              <div className="af-fig-frame__top">
-                <span className="mono-label">AXIOMFORGE / WORKBENCH / DEAL-DESK</span>
-                <span className="status-pill status-pill--success">
-                  <span className="status-dot" />
-                  CERTIFIED_SAFE · v2
-                </span>
-              </div>
-              <div className="af-fig-frame__body">
-                <div className="af-fig-sidebar">
-                  <div className="af-fig-nav-item af-fig-nav-item--active">01 POLICY INTAKE</div>
-                  <div className="af-fig-nav-item">02 EXECUTION TRACE</div>
-                  <div className="af-fig-nav-item">03 VERIFICATION</div>
-                  <div className="af-fig-nav-item">04 MEDIATION</div>
-                  <div className="af-fig-nav-item">05 DECIDE &amp; ABLATE</div>
+            <div className="af-fig-stage">
+              <div className="af-fig-frame">
+                <div className="af-fig-frame__top">
+                  <span className="mono-label">AXIOMFORGE / WORKBENCH / DEAL-DESK</span>
+                  <span className="status-pill status-pill--success">
+                    <span className="status-dot" />
+                    CERTIFIED_SAFE · v2
+                  </span>
                 </div>
-                <div className="af-fig-table-wrap">
-                  <table className="af-fig-table">
-                    <thead>
-                      <tr>
-                        <th>Proof Class</th>
-                        <th>Before (v1)</th>
-                        <th>After (v2)</th>
-                        <th>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Contradictions (UNSAT Core)</td>
-                        <td>2</td>
-                        <td>0</td>
-                        <td>
-                          <span className="status-pill status-pill--success">VERIFIED</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>Coverage Gaps</td>
-                        <td>1</td>
-                        <td>0</td>
-                        <td>
-                          <span className="status-pill status-pill--success">VERIFIED</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>Shadowed / Dead Rules</td>
-                        <td>1</td>
-                        <td>0</td>
-                        <td>
-                          <span className="status-pill status-pill--success">PRUNED</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>Hard Safety Invariants</td>
-                        <td>1</td>
-                        <td>0</td>
-                        <td>
-                          <span className="status-pill status-pill--success">PROVEN</span>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <div className="af-fig-frame__body">
+                  <div className="af-fig-sidebar">
+                    <div className="af-fig-nav-item">01 POLICY INTAKE</div>
+                    <div className="af-fig-nav-item">02 EXECUTION TRACE</div>
+                    <div className="af-fig-nav-item af-fig-nav-item--active">03 VERIFICATION</div>
+                    <div className="af-fig-nav-item">04 MEDIATION</div>
+                    <div className="af-fig-nav-item">05 DECIDE &amp; ABLATE</div>
+                  </div>
+                  <div className="af-fig-table-wrap">
+                    <table className="af-fig-table">
+                      <thead>
+                        <tr>
+                          <th>Proof Class</th>
+                          <th>Before (v1)</th>
+                          <th>After (v2)</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Contradictions (UNSAT Core)</td>
+                          <td style={{ color: 'var(--status-danger)' }}>2</td>
+                          <td style={{ color: 'var(--accent)' }}>0</td>
+                          <td>
+                            <span className="status-pill status-pill--success">VERIFIED</span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Coverage Gaps</td>
+                          <td style={{ color: 'var(--status-warning)' }}>1</td>
+                          <td style={{ color: 'var(--accent)' }}>0</td>
+                          <td>
+                            <span className="status-pill status-pill--success">VERIFIED</span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Shadowed / Dead Rules</td>
+                          <td style={{ color: 'var(--status-warning)' }}>1</td>
+                          <td style={{ color: 'var(--accent)' }}>0</td>
+                          <td>
+                            <span className="status-pill status-pill--success">PRUNED</span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Hard Safety Invariants</td>
+                          <td style={{ color: 'var(--status-danger)' }}>1</td>
+                          <td style={{ color: 'var(--accent)' }}>0</td>
+                          <td>
+                            <span className="status-pill status-pill--success">PROVEN</span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
+
+              {/* Floating overlapping secondary UNSAT-Core Inspector drawer */}
+              <aside className="af-fig-drawer" aria-label="UNSAT-Core Inspector preview">
+                <div className="af-fig-drawer__head">
+                  <span className="mono-label" style={{ color: 'var(--text-primary)' }}>
+                    UNSAT-CORE INSPECTOR · CONTRA-1
+                  </span>
+                  <span className="status-pill status-pill--success">RESOLVED v2</span>
+                </div>
+                <div className="af-fig-drawer__body">
+                  <div className="af-fig-drawer__pills">
+                    <span className="status-pill status-pill--danger">CONTRADICTION</span>
+                    <span className="status-pill status-pill--warning">TIER 50 · R1 ⊥ R2</span>
+                    <span className="status-pill">CLAUSES C1, C2</span>
+                  </div>
+                  <pre className="af-fig-drawer__code">
+                    <code>{`witness: { arr_usd: 250000, gross_margin_pct: 59.99 }
+redline: [MODIFY C2] elevate margin floor -> priority 100`}</code>
+                  </pre>
+                </div>
+              </aside>
             </div>
           </div>
         </section>
@@ -746,7 +767,7 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        paddingTop: 12,
+                        paddingTop: 14,
                         borderTop: '1px solid var(--border-subtle)',
                       }}
                     >
@@ -768,10 +789,10 @@ export function LandingPage({ presets, onNavigate }: LandingPageProps) {
         <section className="af-section">
           <div className="af-container af-bottom-cta">
             <div>
-              <h2 className="af-section-title" style={{ marginBottom: 10 }}>
+              <h2 className="af-section-title" style={{ marginBottom: 12 }}>
                 Verify your enterprise policy.
               </h2>
-              <p style={{ color: 'var(--text-secondary)', marginTop: 0, marginBottom: 20 }}>
+              <p style={{ color: 'var(--text-secondary)', marginTop: 0, marginBottom: 22 }}>
                 Zero login wall. Paste plain-English rules or run a preset with live Z3
                 proofs and optional memory-only BYOK keys.
               </p>
