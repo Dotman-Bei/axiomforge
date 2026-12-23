@@ -1,7 +1,7 @@
 # Gate Ledger — AxiomForge (Zyrelyx Global AI Hackathon 2026)
 
 - **Campaign:** Zyrelyx Global AI Hackathon (`https://zyrelyx-global-ai-hackathon.devpost.com/`)
-- **Canonical Repo:** `Dotman-Bei/axiomforge` (`main` @ `465ab6f`, visibility: `PRIVATE`)
+- **Canonical Repo:** `Dotman-Bei/axiomforge` (`main` @ `0d478bd` / UI `57de773`, visibility: `PRIVATE`)
 - **Hard Deadline:** December 31, 2026 @ 4:15 PM GMT+1 (`15:15 UTC` / `10:15 AM EST`)
 - **Active Pass:** **Step 3a — Keys + Live Deploy** (`deploy-and-docs:5`, `human_gate: true`, `gate_profile: "deploy"`)
 - **Parked Pass:** **Step 3b — Closing** (URL resolution, repo-public flip, Devpost draft & final submit — parked until Step 2.5 `/demo-studio` resolves the 2–4 min YouTube/Vimeo video URL)
@@ -49,7 +49,7 @@
 
 1. **Gate 1 (`GEMINI_API_KEY`)** — `done` (`gemini-3.5-flash-lite` & `gemini-3-flash-preview` HTTP 200).
 2. **Gate 2 (`GROQ_API_KEY`)** — `done` (`openai/gpt-oss-120b` & `qwen/qwen3.8-27b` HTTP 200).
-3. **Gate 3C (`heisbei` VPS deploy — `deploy-and-docs:5`)** — `done` (re-synced patched backend at `465ab6f`, `https://axiomforge.51-20-253-44.sslip.io` live & healthy). *(Gates 3A Render & 3B Fly.io skipped.)*
+3. **Gate 3C (`heisbei` VPS deploy — `deploy-and-docs:5`)** — `done` (backend re-synced at `465ab6f`; upgraded V1 `frontend/dist/` from `57de773` atomically synced & verified live at `https://axiomforge.51-20-253-44.sslip.io`). *(Gates 3A Render & 3B Fly.io skipped.)*
 4. **Gate 4 (`smoke_e2e.py` + Incognito Browser Check)** — `done` (`"certified_safe": true`, `1.776 ms` `/decide`, zero login wall, zero console/CORS errors).
 5. **Hand off to Step 2.5 (`/demo-studio`)** to record the 2–4 min walkthrough video against the verified live deployment, then return for **Step 3b (Gates 5–8)**.
 
@@ -117,3 +117,22 @@
   - *(Note: built-in `chrome_devtools` browser subagent timed out waiting on local Chrome's "Allow remote debugging?" dialog; verified directly via fresh Playwright incognito Chromium context.)*
 - **Prior Blocker Resolution:** Previous Gate 4 failure (`4c56c5c`) caused by Dec 2026 Gemini 3 default thinking tokens / 45s timeout / missing nested `Expr` AST examples / unclamped negative spans was resolved via hotfix commits `7af9841`, `3cde6ca`, and `465ab6f`.
 - **Manifest Verification Commit (`deploy-and-docs:5`):** Recorded as `chore(deploy-and-docs): verify live single-origin deployment in incognito mode` (`allow_empty: true`).
+
+### Gate 3C UI Sync — Upgraded V1 Frontend (`57de773`) Deployed on `heisbei` (`done` — 2026-12-23)
+- **Source Commit:** `57de773` (`feat(frontend): V1 Oxide-grade visual elevation pass`)
+- **Sync Method:** Packaged local `frontend/dist/` into a tarball, uploaded via `scp` to `heisbei`, extracted into `~/axiomforge/frontend/dist.new`, and performed an atomic directory swap onto `~/axiomforge/frontend/dist/` (old `index-CLUyZZah.js` / `index-CaH8jVzA.css` cleanly removed; `backend/`, `.env`, and `data/` completely untouched; `systemctl is-active axiomforge nginx` -> `active` / `active`).
+- **SHA256 Parity (Local == Remote `heisbei:~/axiomforge/frontend/dist/`):**
+  - `hero-monolith.png` (`1,105,546` B): `aa56fd84c489670357083ca597c979c95edecb300e34b82ea1d507641b840bc3`
+  - `index.html` (`765` B): `ad04701c4e82e2154310e6f9905f69e318093c12d9cbef15d615bde98a90ab51`
+  - `assets/index-BJNhZbNt.js` (`317,026` B): `2e2f3c70029a91421018f6ffbc45b7d956ea11371980dc006a15d467cec918ab`
+  - `assets/index-bT5h_c1S.css` (`35,527` B): `76ada123b6ae2325ae7037fd44cf729ad0b486151bd6fa8932e48b3b45a6c301`
+- **Direct HTTP Verification (`https://axiomforge.51-20-253-44.sslip.io`):**
+  - `GET /` -> **HTTP 200** (`text/html; charset=utf-8`, `765` B; references `index-BJNhZbNt.js` & `index-bT5h_c1S.css`)
+  - `GET /hero-monolith.png` -> **HTTP 200** (`image/png`, `1,105,546` B)
+  - `GET /assets/index-BJNhZbNt.js` -> **HTTP 200** (`text/javascript; charset=utf-8`, `317,026` B)
+  - `GET /assets/index-bT5h_c1S.css` -> **HTTP 200** (`text/css; charset=utf-8`, `35,527` B)
+  - `GET /app` -> **HTTP 200** (`text/html; charset=utf-8`, `765` B)
+  - `GET /health` -> **HTTP 200** `{"status":"ok","z3_version":"4.16.0","db_ready":true,"providers":{"gemini_configured":true,"groq_configured":true},"cache_entries":1}` (SQLite DB state preserved)
+- **Incognito Headless Chromium Verification (`/` & `/app`, `1440x900`):** **PASS**
+  - `/` -> H1 `"Enterprise policies that prove themselves safe."`, `6988` chars rendered, `hero-monolith.png` `200 image/png` (`1152x864`), `10` inline SVGs (`TechnicalSchematics`), zero console/page/HTTP errors.
+  - `/app` -> Renders all 5 V1 workbench panels (`01 · Policy Intake & Controls` through `05 · Proof-Carrying Decision API & Parallel Ablation Bench`), `2410` chars, `13` buttons, `hasLoginWall: false`, `GET /api/v1/presets` -> **HTTP 200** (`3` presets), `consoleErrors: []`, `consoleWarnings: []`, `pageErrors: []`, `failedRequests: []`, `httpErrors: []` (zero console/CORS errors).
