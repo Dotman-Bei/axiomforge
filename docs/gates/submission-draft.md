@@ -13,7 +13,7 @@
 - **Tagline (≤ 140 chars):** Neuro-symbolic multi-agent policy compiler that proves contradictions in Z3 SMT, negotiates repairs, and serves a <10ms Proof-Carrying API.
 - **Public GitHub Repository URL:** `https://github.com/Dotman-Bei/axiomforge` *(currently private — MUST flip Public at Step 3 before deadline)*
 - **Live Deployed URL (Incognito-Tested):** `TBD-post-build:live-demo-url`
-- **Technical Walkthrough Video (YouTube or Vimeo, Public or Unlisted, 2–4 min):** `TBD-post-build:demo-video-url`
+- **Technical Walkthrough Video (YouTube or Vimeo, Public or Unlisted, 2–4 min):** `https://youtu.be/DMIvWty4GEY` *(Unlisted, 2:58, verified logged-out 2026-12-23)*
 - **Thumbnail / Cover Screenshot:** `TBD-post-build:demo-screenshot`
 
 ---
@@ -22,7 +22,7 @@
 
 - [ ] **Incognito Live-URL Verification:** Open `TBD-post-build:live-demo-url` in a fresh incognito/private browser window; confirm `/` and `/app` render with **zero login wall**, **zero CORS errors**, and end-to-end Deal-Desk preset audit → Auto-Repair & Prove → `<10ms` `/decide` → parallel Ablation succeeds cleanly (`scripts/smoke_e2e.py --base-url <url>` passes).
 - [ ] **Repository Public & Working `README.md`:** Confirm `https://github.com/Dotman-Bei/axiomforge` is **Public** (not Private) and `README.md` has all `TBD-post-build:` links resolved plus complete third-party disclosures.
-- [ ] **Demo Video Visibility & Length:** Confirm YouTube/Vimeo video is **Public** or **Unlisted** (not Private), duration strictly **2–4 minutes**, showing real live end-to-end execution (no mockups or fabricated traces).
+- [x] **Demo Video Visibility & Length:** Confirm YouTube/Vimeo video is **Public** or **Unlisted** (not Private), duration strictly **2–4 minutes**, showing real live end-to-end execution (no mockups or fabricated traces). *(Verified 2026-12-23: `https://youtu.be/DMIvWty4GEY` — Unlisted, 2:58 / 178s, `playability: "OK"`, `isPrivate: false` logged-out)*
 - [ ] **Original Build Window:** Confirm all core application code, agent orchestration logic, Z3 compiler/verifier, and UI were written during Dec 1 – Dec 31, 2026.
 - [ ] **Eligibility Check:** Confirm student-status & jurisdiction eligibility (per Devpost Overview sidebar) or written organizer confirmation from `zyrelyx@gmail.com`.
 

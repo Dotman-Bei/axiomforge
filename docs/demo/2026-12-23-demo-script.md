@@ -12,7 +12,7 @@
 | Voice | Kokoro |
 | Music | off |
 | Wallet on camera | none |
-| Upload target | unlisted YouTube — user-verified session account |
+| Upload target | unlisted YouTube — Emmanuel Bamigboye (@Heisbei_) |
 | Layout | framed · 1440×810 |
 | Assembly | compose |
 | Schema | v2 |
@@ -148,14 +148,14 @@ Export: 1080p h264, `exports/demo-final.mp4`. Mechanics: `references/demo-stack.
 
 | field | value |
 |---|---|
-| Upload target + account | unlisted YouTube — user-verified session account (confirmed live at Stage 8) |
+| Upload target + account | unlisted YouTube — Emmanuel Bamigboye (@Heisbei_) |
 | Title | AxiomForge — Neuro-Symbolic Policy Compiler & Z3 Verifier (Zyrelyx Global AI Hackathon) |
 | Description | AxiomForge compiles plain-English enterprise policies (SaaS deal-desk discounting, commercial credit underwriting, regulated data access) into a declarative Typed Policy IR (zero exec/eval), proves contradictions, coverage gaps, shadowed rules, and safety-invariant breaches in Microsoft Z3 SMT with minimal UNSAT cores and concrete counterexamples, negotiates verified clause redlines until CERTIFIED_SAFE, and serves a sub-10ms Proof-Carrying /decide REST API with a parallel Raw-LLM vs. Z3 Ablation Bench. Live deployment (zero login wall): https://axiomforge.51-20-253-44.sslip.io · Source repository: https://github.com/Dotman-Bei/axiomforge · Disclosures: Built-in synthetic enterprise policy presets (zero customer PII); synthetic voice narration via Kokoro ONNX (af_heart); pure live-LLM waiting spinners accelerated 3.5x in S3 and 4.5x in S5 with on-screen corner badge (all clicks, checkpoint updates, and <10ms Z3 evaluations at 1.0x); music attribution: none (music off). |
 | Tags | AxiomForge, Zyrelyx Global AI Hackathon, neuro-symbolic AI, Z3 SMT solver, multi-agent orchestration, formal verification, enterprise AI governance, FastAPI, React |
 | Disclosures | Built-in synthetic enterprise policy presets (Enterprise SaaS Deal-Desk & Margin Governance Policy, 18 clauses, zero customer PII); synthetic voice: Kokoro ONNX (af_heart); sped-up footage: pure live-LLM waiting intervals accelerated 3.5x in S3 and 4.5x in S5 with on-screen disclosure tag (all UI interactions and <10ms Z3 evaluations at 1.0x) |
 | Visibility | unlisted |
-| URL | TBD |
-| Verified logged-out | TBD |
+| URL | https://youtu.be/DMIvWty4GEY |
+| Verified logged-out | 2026-12-23 |
 | Resolves | submission-draft demo video URL |
 
 ## 8 — Status ledger
@@ -175,3 +175,5 @@ Export: 1080p h264, `exports/demo-final.mp4`. Mechanics: `references/demo-stack.
 | 2026-12-23 | assembled (retime_and_compose.py: real footage, honest speed-ramps, tightened pauses) | demo-studio |
 | 2026-12-23 | finished (I=-14.6 LUFS) | demo-studio |
 | 2026-12-23 | QC passed [re-render 2: 177.8s; zero silences >= 1.0s; 8 boundary pauses ~0.67s; S7 raw-LLM row still shows sanitized Gemini free-tier 429 beside Z3 pass] | demo-studio |
+| 2026-12-23 | watched | user |
+| 2026-12-23 | uploaded (https://youtu.be/DMIvWty4GEY) | demo-studio |
