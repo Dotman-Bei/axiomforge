@@ -1,7 +1,12 @@
 # backend/tests/test_agents.py
+import json
+
 import pytest
+from pydantic import TypeAdapter, ValidationError
 
 from axiomforge.api.agents import (
+    _FORMALIZER_SYSTEM,
+    _MEDIATOR_SYSTEM,
     ClauseExtractionResult,
     ClauseRedlineDiff,
     align_clause_spans,
@@ -13,7 +18,7 @@ from axiomforge.api.agents import (
 )
 from axiomforge.api.config import Settings
 from axiomforge.api.llm_router import ByokConfig, LLMProvider, LLMResponse, LLMRouter
-from axiomforge.engine.ir import AtomicClause, Compare, DomainField, PolicyIR, PolicyRule
+from axiomforge.engine.ir import AtomicClause, Compare, DomainField, Expr, PolicyIR, PolicyRule
 from axiomforge.engine.verifier import VerificationReport, verify_policy_ir
 
 
@@ -23,8 +28,10 @@ class _ScriptedProvider(LLMProvider):
 
     def __init__(self, responses: list[dict]) -> None:
         self._responses = list(responses)
+        self.system_prompts: list[str] = []
 
     async def complete_json(self, system_prompt: str, user_prompt: str, timeout_s: float = 45.0) -> LLMResponse:
+        self.system_prompts.append(system_prompt)
         data = self._responses.pop(0)
         return LLMResponse(
             data=data,
@@ -308,3 +315,132 @@ def test_align_clause_spans_case_insensitive_and_fallback_clamp() -> None:
     # Empty raw text clamps safely without violating AtomicClause invariants
     empty_fixed = align_clause_spans("", [missing])
     assert empty_fixed[0].start_char == 0 and empty_fixed[0].end_char == 1
+
+
+def _collect_expr_kinds(node: dict) -> set[str]:
+    kinds = {node["kind"]}
+    if "items" in node:
+        for child in node["items"]:
+            kinds.update(_collect_expr_kinds(child))
+    if "item" in node:
+        kinds.update(_collect_expr_kinds(node["item"]))
+    return kinds
+
+
+def _extract_example_expr(prompt: str) -> dict:
+    marker = "Example Expr JSON:\n"
+    assert marker in prompt, "Prompt must include 'Example Expr JSON:\\n' block"
+    json_line = prompt.split(marker, 1)[1].splitlines()[0].strip()
+    return json.loads(json_line)
+
+
+@pytest.mark.asyncio
+async def test_formalizer_and_mediator_prompts_include_valid_nested_expr_example() -> None:
+    expected_kinds = ('"compare"', '"all_of"', '"any_of"', '"not"', '"in_set"')
+    expected_fields = ('"kind"', '"items"', '"item"', '"field"', '"op"', '"value"', '"values"')
+    adapter = TypeAdapter(Expr)
+
+    examples = []
+    for prompt in (_FORMALIZER_SYSTEM, _MEDIATOR_SYSTEM):
+        for token in (*expected_kinds, *expected_fields):
+            assert token in prompt, f"Missing token {token} in system prompt"
+        example = _extract_example_expr(prompt)
+        validated = adapter.validate_python(example)
+        assert validated is not None
+        assert _collect_expr_kinds(example) == {"all_of", "any_of", "not", "compare", "in_set"}
+        examples.append(example)
+    assert examples[0] == examples[1]
+
+    raw = "Margin >= 60 approves."
+    ir_dict = {
+        "policy_name": "Simple",
+        "outcomes": ["APPROVE"],
+        "fields": [{"name": "margin", "field_type": "real", "min_value": 0, "max_value": 100}],
+        "clauses": [{"clause_id": "C1", "text": raw, "start_char": 0, "end_char": len(raw), "category": "rule"}],
+        "rules": [
+            {
+                "rule_id": "R1",
+                "name": "All",
+                "source_clause_id": "C1",
+                "priority": 10,
+                "condition": {"kind": "compare", "field": "margin", "op": ">=", "value": 0},
+                "outcome": "APPROVE",
+            }
+        ],
+        "invariants": [],
+    }
+    provider = _ScriptedProvider([ir_dict, {"repaired_ir": ir_dict, "redline_diffs": []}])
+    router = LLMRouter(settings=Settings(), primary_override=provider)
+    extraction = ClauseExtractionResult(
+        policy_name="Simple",
+        outcomes=["APPROVE"],
+        fields=[DomainField(name="margin", field_type="real", min_value=0, max_value=100)],
+        clauses=[AtomicClause(clause_id="C1", text=raw, start_char=0, end_char=len(raw))],
+    )
+    ir, diags, _ = await run_formalizer_attempt(router, extraction, raw, attempt=1)
+    assert ir is not None and diags == []
+    report = verify_policy_ir(ir)
+    await run_policy_mediator_attempt(router, ir, report, raw, attempt=1)
+
+    assert len(provider.system_prompts) == 2
+    assert provider.system_prompts[0] == _FORMALIZER_SYSTEM
+    assert provider.system_prompts[1] == _MEDIATOR_SYSTEM
+    for delivered in provider.system_prompts:
+        adapter.validate_python(_extract_example_expr(delivered))
+
+
+@pytest.mark.asyncio
+async def test_run_clause_extractor_clamps_negative_spans() -> None:
+    c1 = "Margin < 60 rejects."
+    c2 = "Margin >= 60 approves."
+    c3 = "Sanctioned accounts always reject."
+    absent = "This clause does not appear in the source document."
+    raw = f"Header. {c1} {c2} {c3} Footer."
+
+    payload = {
+        "policy_name": "Clamp Test",
+        "outcomes": ["APPROVE", "REJECT"],
+        "fields": [{"name": "margin", "field_type": "real", "min_value": 0, "max_value": 100}],
+        "clauses": [
+            {"clause_id": "C1", "text": c1, "start_char": -1, "end_char": -1, "category": "rule"},
+            {"clause_id": "C2", "text": c2, "start_char": -1, "end_char": 12, "category": "rule"},
+            {"clause_id": "C3", "text": c3, "start_char": 10, "end_char": -1, "category": "invariant"},
+            {"clause_id": "C4", "text": absent, "start_char": -1, "end_char": -1, "category": "rule"},
+        ],
+        "invariants": [],
+    }
+    provider = _ScriptedProvider([payload])
+    router = LLMRouter(settings=Settings(), primary_override=provider)
+
+    extraction, resp = await run_clause_extractor(router, "Clamp Test", raw)
+    assert len(extraction.clauses) == 4
+    # Original provider payload is not mutated in place
+    assert resp.data["clauses"][0]["start_char"] == -1
+    assert resp.data["clauses"][0]["end_char"] == -1
+
+    for clause in extraction.clauses[:3]:
+        assert raw[clause.start_char : clause.end_char] == clause.text
+
+    c4 = extraction.clauses[3]
+    assert 0 <= c4.start_char < c4.end_char <= len(raw)
+
+
+@pytest.mark.asyncio
+async def test_run_clause_extractor_handles_missing_or_non_list_clauses() -> None:
+    provider = _ScriptedProvider(
+        [
+            {"policy_name": "Missing", "outcomes": ["APPROVE"], "fields": [{"name": "x", "field_type": "bool"}]},
+            {
+                "policy_name": "WrongType",
+                "outcomes": ["APPROVE"],
+                "fields": [{"name": "x", "field_type": "bool"}],
+                "clauses": "not-a-list",
+            },
+        ]
+    )
+    router = LLMRouter(settings=Settings(), primary_override=provider)
+
+    with pytest.raises(ValidationError):
+        await run_clause_extractor(router, "Missing", "x approves")
+    with pytest.raises(ValidationError):
+        await run_clause_extractor(router, "WrongType", "x approves")

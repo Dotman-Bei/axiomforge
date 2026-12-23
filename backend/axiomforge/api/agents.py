@@ -76,6 +76,40 @@ def _collect_secrets(router: LLMRouter, byok: ByokConfig | None) -> list[str]:
     return [s for s in secrets if s]
 
 
+def _is_strict_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _clamp_clause_spans(data: Any) -> Any:
+    """Clamp negative clause span ints in a shallow copy prior to AtomicClause validation."""
+    if not isinstance(data, dict):
+        return data
+    clauses = data.get("clauses")
+    if not isinstance(clauses, list):
+        return data
+    sanitized_clauses: list[Any] = []
+    for item in clauses:
+        if not isinstance(item, dict):
+            sanitized_clauses.append(item)
+            continue
+        clause = dict(item)
+        start = clause.get("start_char")
+        end = clause.get("end_char")
+        clamped = False
+        if _is_strict_int(start) and start < 0:
+            start = 0
+            clause["start_char"] = 0
+            clamped = True
+        if _is_strict_int(end) and end < 0:
+            end = 0
+            clause["end_char"] = 0
+            clamped = True
+        if clamped and _is_strict_int(start) and _is_strict_int(end) and end <= start:
+            clause["end_char"] = start + 1
+        sanitized_clauses.append(clause)
+    return {**data, "clauses": sanitized_clauses}
+
+
 def align_clause_spans(raw_text: str, clauses: list[AtomicClause]) -> list[AtomicClause]:
     """Ensure every AtomicClause start_char/end_char matches raw_text verbatim whenever found."""
     aligned: list[AtomicClause] = []
@@ -159,6 +193,28 @@ Expr nodes use {"kind":"all_of","items":[...]}, {"kind":"any_of","items":[...]},
 Keep numeric fields bounded with min_value/max_value and enum fields with >=2 enum_values. Never invent code."""
 
 
+_EXPR_EXAMPLE_JSON = (
+    '{"kind":"all_of","items":['
+    '{"kind":"any_of","items":['
+    '{"kind":"compare","field":"margin","op":">=","value":60},'
+    '{"kind":"in_set","field":"tier","values":["enterprise","strategic"]}'
+    ']},'
+    '{"kind":"not","item":{"kind":"compare","field":"sanctioned","op":"==","value":true}}'
+    ']}'
+)
+
+_EXPR_AST_REFERENCE = (
+    "Every rule `condition` and invariant `when` MUST be a structured Expr JSON object "
+    "(never a raw expression string) using the exact `kind` discriminator and exact field names:\n"
+    '- compare: {"kind":"compare","field":"...","op":"=="|"!="|"<"|"<="|">"|">=","value":<scalar>}\n'
+    '- in_set: {"kind":"in_set","field":"...","values":[...]} (int or enum fields only)\n'
+    '- all_of: {"kind":"all_of","items":[<Expr>,...]}\n'
+    '- any_of: {"kind":"any_of","items":[<Expr>,...]}\n'
+    '- not: {"kind":"not","item":<Expr>} (singular `item`, NOT `items`)\n'
+    f"Example Expr JSON:\n{_EXPR_EXAMPLE_JSON}"
+)
+
+
 async def run_clause_extractor(
     router: LLMRouter,
     title: str,
@@ -173,12 +229,13 @@ async def run_clause_extractor(
         byok=byok,
         inject_primary_timeout=inject_primary_timeout,
     )
-    extraction = ClauseExtractionResult.model_validate(resp.data)
+    extraction = ClauseExtractionResult.model_validate(_clamp_clause_spans(resp.data))
     extraction = extraction.model_copy(update={"clauses": align_clause_spans(raw_text, extraction.clauses)})
     return extraction, resp
 
 
-_FORMALIZER_SYSTEM = """You are AxiomForge Formalizer.
+_FORMALIZER_SYSTEM = (
+    """You are AxiomForge Formalizer.
 Translate every extracted policy clause faithfully into a strict PolicyIR JSON object:
 {
   "policy_name": string,
@@ -189,6 +246,8 @@ Translate every extracted policy clause faithfully into a strict PolicyIR JSON o
   "invariants": [...]
 }
 CRITICAL: Preserve conflicts, gaps, and priorities faithfully as written in the English policy — do NOT prematurely fix policy bugs during formalization. Use InSet only on int or enum fields."""
+    + f"\n\n{_EXPR_AST_REFERENCE}"
+)
 
 
 def _inject_fault_into_ir(ir: PolicyIR) -> PolicyIR:
@@ -268,7 +327,8 @@ async def run_formalizer_attempt(
     return ir, diags, resp
 
 
-_MEDIATOR_SYSTEM = """You are AxiomForge PolicyMediator.
+_MEDIATOR_SYSTEM = (
+    """You are AxiomForge PolicyMediator.
 Synthesize minimal PolicyIR amendments AND human-readable clause redline diffs to resolve EVERY defect in the Z3 VerificationReport:
 - Resolve ALL pairwise contradictions (via explicit priority ordering or disjoint conditions)
 - Close ALL coverage gaps (ensure total domain coverage, e.g., with a clean lowest-priority fallback clause)
@@ -281,6 +341,8 @@ Output STRICT JSON:
     {"clause_id": "C4", "action": "modify"|"add"|"prune", "original_text": string, "proposed_text": string, "rationale": string, "resolved_defect_ids": [string,...]}
   ]
 }"""
+    + f"\n\n{_EXPR_AST_REFERENCE}"
+)
 
 
 async def run_policy_mediator_attempt(
