@@ -1,0 +1,118 @@
+{
+  "title": "AxiomForge",
+  "baseUrl": "https://axiomforge.51-20-253-44.sslip.io",
+  "viewport": {
+    "width": 1440,
+    "height": 810
+  },
+  "layout": "framed",
+  "targetSeconds": 180,
+  "disclosures": [
+    "Built-in synthetic enterprise policy presets (Enterprise SaaS Deal-Desk & Margin Governance Policy, 18 clauses, zero customer PII)",
+    "synthetic voice: Kokoro ONNX (af_heart)",
+    "sped-up footage: none (1.0x real-time live capture)"
+  ],
+  "scenes": [
+    {
+      "id": "s0",
+      "title": "AxiomForge",
+      "minSeconds": 6,
+      "retakes": 1,
+      "sentences": [
+        "AxiomForge compiles plain-English policies into Z3 proofs and verified APIs."
+      ]
+    },
+    {
+      "id": "s1",
+      "title": "The Enterprise Policy Problem",
+      "minSeconds": 18,
+      "retakes": 3,
+      "sentences": [
+        "Enterprise deal-desk, credit, and data policies hide contradictions inside dense prose.",
+        "Raw language models compound that ambiguity with slow, unverified hallucinations.",
+        "AxiomForge pairs a multi-agent policy compiler with Microsoft Z3 and zero login."
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Neuro-Symbolic Z3 Architecture",
+      "minSeconds": 20,
+      "retakes": 3,
+      "sentences": [
+        "Clauses compile into a declarative Pydantic Policy IR with zero exec or eval.",
+        "Every step commits an SQLite WAL checkpoint and runs four Z3 proofs.",
+        "Let us launch the eighteen-clause SaaS Deal-Desk preset in one click."
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Live 4-Agent Checkpointed Audit",
+      "minSeconds": 24,
+      "retakes": 3,
+      "sentences": [
+        "Judges can force fresh runs or inject compiler and provider-timeout faults.",
+        "We enable force-fresh and run a live audit across eighteen clauses.",
+        "ClauseExtractor aligns verbatim spans while Formalizer validates the AST with self-healing.",
+        "If Gemini ever stalls, our circuit breaker fails over cleanly to Groq."
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Z3 Proved Defects & UNSAT Cores",
+      "minSeconds": 24,
+      "retakes": 3,
+      "sentences": [
+        "AdversarialVerifier runs Z3 over exact fixed-point decimals and flags the policy unsafe.",
+        "Tracked UNSAT cores highlight the exact colliding English clauses in place.",
+        "Z3 also synthesizes concrete counterexample deals exposing loopholes and margin breaches.",
+        "One click sends a proved counterexample straight to the decision API."
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Auto-Repair, Redlines & Proof Certificate",
+      "minSeconds": 30,
+      "retakes": 3,
+      "sentences": [
+        "Now for the money shot: we click Auto-Repair and Prove to launch PolicyMediator.",
+        "It proposes minimal clause redlines that fix priorities, close gaps, and prune dead rules.",
+        "Z3 re-verifies every candidate patch until all four defect counts reach zero.",
+        "Version two certifies safe and mints a downloadable JSON Formal Proof Certificate."
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Sub-10ms Proof-Carrying /decide API",
+      "minSeconds": 22,
+      "retakes": 3,
+      "sentences": [
+        "Certification activates a zero-LLM REST endpoint for production deal-desk workflows.",
+        "Evaluating our former loophole deal returns a Z3-verified verdict in under ten milliseconds.",
+        "Every response cites verbatim clauses, a SHA-256 proof hash, and a copyable curl command."
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "Parallel Raw-LLM vs. Z3 Ablation Bench",
+      "minSeconds": 24,
+      "retakes": 3,
+      "sentences": [
+        "Our ablation bench tests an unverified raw LLM against AxiomForge concurrently.",
+        "Raw prompting burns hundreds of milliseconds and risks boundary drift.",
+        "AxiomForge runs over a hundred times faster with exact Decimal parity.",
+        "Enterprises get LLM authoring speed with theorem-proved runtime certainty."
+      ]
+    },
+    {
+      "id": "s8",
+      "title": "AxiomForge — Try It Live",
+      "minSeconds": 8,
+      "retakes": 1,
+      "sentences": [
+        "Test AxiomForge live today with zero login.",
+        "Enterprise policies that prove themselves safe."
+      ]
+    }
+  ],
+  "generatedFrom": "docs/demo/2026-12-23-demo-script.md@sha256:779ec1cfb6ea050340790caec3187382a5d924b9b5af3485ef81713f05165476"
+}

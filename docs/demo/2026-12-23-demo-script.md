@@ -38,78 +38,75 @@ Judge-tailored emphasis (McKinsey & AI Product Leaders — Carmen Ragg, Sai Sant
 
 | # | item | how to verify | ✓ |
 |---|---|---|---|
-| 1 | App running — live 24/7 single-origin FastAPI + Vite SPA deployment (systemd + Nginx + TLS) | https://axiomforge.51-20-253-44.sslip.io responds HTTP 200 on /, /app?preset=deal-desk, and /health (`status=ok`, `z3_version=4.16.0`, `gemini_configured=true`, `groq_configured=true`) | |
-| 2 | Demo data — 3 built-in enterprise policy presets seeded in backend (`deal-desk` 18 clauses, `credit-underwriting` 15 clauses, `data-access` 14 clauses) | GET /api/v1/presets returns 3 presets; `/app?preset=deal-desk` preloads 18-clause Deal-Desk policy and 3 curated adversarial edge cases | |
-| 3 | Wallet state — N/A (pure enterprise AI / web SaaS; zero blockchain or wallet interactions) | N/A — `WALLET-ON-CAMERA` is `none` | |
-| 4 | Browser hygiene — fresh history-free headless Chromium context at 1440×810 (`framed`); zero login wall, no auth session file required, BYOK drawer kept closed | Confirm `plan.json` omits `storageState` and BYOK input drawer stays collapsed throughout capture | |
-| 5 | Desktop hygiene — headless Playwright capture only (zero desktop/window capture); `.env` never opened; zero secrets or BYOK keys reachable on screen | Confirm all §3 rows use `driver=recorder` and `git status` excludes `.env` | |
-| 6 | Capture toolchain — Step 2.5 session tollgate card green (Rows 5, 9, 11, 16, 19 PASS; Row 20 verified post-scaffold) | `docs/tollgate/2026-12-22-tollgate.md` (updated 2026-12-23, session `5393d533`) | |
-| 7 | Assets — inline HTML title & outro cards via `cards.mjs` (outro QR for `https://github.com/Dotman-Bei/axiomforge`); live `/hero-monolith.png` on origin; music `off` | GET `/hero-monolith.png` returns HTTP 200 `image/png`; `MUSIC=off` | |
+| 1 | App running — live 24/7 single-origin FastAPI + Vite SPA deployment (systemd + Nginx + TLS) | https://axiomforge.51-20-253-44.sslip.io responds HTTP 200 on /, /app?preset=deal-desk, and /health (`status=ok`, `z3_version=4.16.0`, `gemini_configured=true`, `groq_configured=true`) | ✓ |
+| 2 | Demo data — 3 built-in enterprise policy presets seeded in backend (`deal-desk` 18 clauses, `credit-underwriting` 15 clauses, `data-access` 14 clauses) | GET /api/v1/presets returns 3 presets; `/app?preset=deal-desk` preloads 18-clause Deal-Desk policy and 3 curated adversarial edge cases | ✓ |
+| 3 | Wallet state — N/A (pure enterprise AI / web SaaS; zero blockchain or wallet interactions) | N/A — `WALLET-ON-CAMERA` is `none` | ✓ |
+| 4 | Browser hygiene — fresh history-free headless Chromium context at 1440×810 (`framed`); zero login wall, no auth session file required, BYOK drawer kept closed | Confirm `plan.json` omits `storageState` and BYOK input drawer stays collapsed throughout capture | ✓ |
+| 5 | Desktop hygiene — headless Playwright capture only (zero desktop/window capture); `.env` never opened; zero secrets or BYOK keys reachable on screen | Confirm all §3 rows use `driver=recorder` and `git status` excludes `.env` | ✓ |
+| 6 | Capture toolchain — Step 2.5 session tollgate card green (Rows 5, 9, 11, 16, 19 PASS; Row 20 verified post-scaffold) | `docs/tollgate/2026-12-22-tollgate.md` (updated 2026-12-23, session `5393d533`) | ✓ |
+| 7 | Assets — inline HTML title & outro cards via `cards.mjs` (outro QR for `https://github.com/Dotman-Bei/axiomforge`); live `/hero-monolith.png` on origin; music `off` | GET `/hero-monolith.png` returns HTTP 200 `image/png`; `MUSIC=off` | ✓ |
 
 ## 3 — Shot list
 
 | id | title | seconds | visual (route/action/window) | narration cue | driver | wallet verbs | gate assertion | retakes | take |
 |---|---|---|---|---|---|---|---|---|---|
-| S0 | AxiomForge | 6 | showCard title (`AxiomForge` + neuro-symbolic policy compiler claim) | S0 "AxiomForge compiles plain-English…" | recorder | — | title card visible with project name and claim | 1 | |
-| S1 | The Enterprise Policy Problem | 18 | `/` — Oxide-grade landing hero with obsidian Z3 monolith, switch telemetry tabs `Z3 SMT` -> `DECIDE API` -> `DAG`, inspect 4-stage pipeline strip and `0/0/0/0` matrix | S1 "Enterprise deal-desk, credit…" | recorder | — | hero h1, `/hero-monolith.png` loaded (`naturalWidth > 0`), and `DAG` tab selected | 3 | |
-| S2 | Neuro-Symbolic Z3 Architecture | 20 | `/` — scroll through `#architecture` Certification Predicate & SQLite WAL chain, `#proofs` 4 Z3 proof schematics, and `#console` layered `FIG. 1` UNSAT-Core drawer; click `Open Live Console` or `deal-desk` preset to `/app?preset=deal-desk` | S2 "AxiomForge compiles English…" | recorder | — | navigated to `/app` with `deal-desk` preset active and 18-clause policy text populated | 3 | |
-| S3 | Live 4-Agent Checkpointed Audit | 24 | `/app?preset=deal-desk` `#panel-intake` & `#panel-trace` — show 18-clause Deal-Desk policy & fault-injection switches, check `force_fresh`, click `Audit Policy`, watch live SSE checkpoints (`ClauseExtractor`, `Formalizer`, `AdversarialVerifier`) complete | S3 "Inside the workbench…" | recorder | — | `#panel-trace` shows 3 completed checkpoints and live SSE event log with `run_completed` | 3 | |
-| S4 | Z3 Proved Defects & UNSAT Cores | 24 | `/app?preset=deal-desk` `#panel-verification` — inspect `UNSAFE` scorecard tiles, click proved defects in `FORMAL FINDINGS` to highlight verbatim colliding English clauses and Z3 counterexample JSON, click `Send to Decision API` | S4 "Within milliseconds, AdversarialVerifier…" | recorder | — | `UNSAFE` status pill, `>= 1` highlighted verbatim clause `<mark>`, and counterexample transferred to `#panel-decide` | 3 | |
-| S5 | Auto-Repair, Redlines & Proof Certificate | 30 | `/app?preset=deal-desk` `#panel-mediation` — click `Auto-Repair & Prove`, watch Z3-gated `PolicyMediator` resolve all defects (`Before -> 0`), inspect `modify/add/prune` clause redline diffs, confirm `v2 · CERTIFIED_SAFE`, click `Download Proof Certificate (.json)` | S5 "Now for the…" | recorder | — | topbar shows `CERTIFIED_SAFE`, `afterTotal` equals `0`, redline cards visible, and certificate download triggered | 3 | |
-| S6 | Sub-10ms Proof-Carrying /decide API | 22 | `/app?preset=deal-desk` `#panel-decide` (`Decision Playground (/decide)` tab) — evaluate counterexample deal via `Evaluate (/decide)`, inspect `Z3 VERIFIED` verdict, `<10ms` latency pill, `proof_hash` SHA-256, cited clauses, and click `Copy curl` | S6 "Certification immediately activates…" | recorder | — | `Z3 VERIFIED` pill visible, latency pill rendered, `proof_hash` non-empty, and `Copied curl` confirmed | 3 | |
-| S7 | Parallel Raw-LLM vs. Z3 Ablation Bench | 24 | `/app?preset=deal-desk` `#panel-decide` — switch to `Raw-LLM vs. Z3 Ablation (/ablate)` tab, click `Run Raw-LLM vs. Z3 Ablation`, inspect Agreement, Avg Raw-LLM ms, Avg Z3 Engine ms, Avg Speedup tiles, and side-by-side case table | S7 "Finally, our live…" | recorder | — | ablation summary tiles (`Agreement`, `Avg Speedup`) and multi-row comparison table visible | 3 | |
-| S8 | AxiomForge — Try It Live | 8 | showCard outro (QR code + `https://github.com/Dotman-Bei/axiomforge` + `Zyrelyx Global AI Hackathon · Live: axiomforge.51-20-253-44.sslip.io`) | S8 "Try AxiomForge live…" | recorder | — | outro card visible with inline SVG QR code and repository URL | 1 | |
+| S0 | AxiomForge | 6 | showCard title (`AxiomForge` + neuro-symbolic policy compiler claim) | S0 "AxiomForge compiles plain-English…" | recorder | — | title card visible with project name and claim | 1 | 1 |
+| S1 | The Enterprise Policy Problem | 18 | `/` — Oxide-grade landing hero with obsidian Z3 monolith, switch telemetry tabs `Z3 SMT` -> `DECIDE API` -> `DAG`, inspect 4-stage pipeline strip and `0/0/0/0` matrix | S1 "Enterprise deal-desk, credit…" | recorder | — | hero h1, `/hero-monolith.png` loaded (`naturalWidth > 0`), and `DAG` tab selected | 3 | 1 |
+| S2 | Neuro-Symbolic Z3 Architecture | 20 | `/` — scroll through `#architecture` Certification Predicate & SQLite WAL chain, `#proofs` 4 Z3 proof schematics, and `#console` layered `FIG. 1` UNSAT-Core drawer; click `deal-desk` preset to `/app?preset=deal-desk` | S2 "Clauses compile into…" | recorder | — | navigated to `/app` with `deal-desk` preset active and 18-clause policy text populated | 3 | 1 |
+| S3 | Live 4-Agent Checkpointed Audit | 24 | `/app?preset=deal-desk` `#panel-intake` & `#panel-trace` — show 18-clause Deal-Desk policy & fault-injection switches, check `force_fresh`, click `Audit Policy`, watch live SSE checkpoints (`ClauseExtractor`, `Formalizer`, `AdversarialVerifier`) complete | S3 "Judges can force…" | recorder | — | `#panel-trace` shows 3 completed checkpoints and live SSE event log with `run_completed` | 3 | 2 |
+| S4 | Z3 Proved Defects & UNSAT Cores | 24 | `/app?preset=deal-desk` `#panel-verification` — inspect `UNSAFE` scorecard tiles, click proved defects in `FORMAL FINDINGS` to highlight verbatim colliding English clauses and Z3 counterexample JSON, click `Send to Decision API` | S4 "AdversarialVerifier runs Z3…" | recorder | — | `UNSAFE` status pill, `>= 1` highlighted verbatim clause `<mark>`, and counterexample transferred to `#panel-decide` | 3 | 1 |
+| S5 | Auto-Repair, Redlines & Proof Certificate | 30 | `/app?preset=deal-desk` `#panel-mediation` — click `Auto-Repair & Prove`, watch Z3-gated `PolicyMediator` resolve all defects (`Before -> 0`), inspect `modify/add/prune` clause redline diffs, confirm `v2 · CERTIFIED_SAFE`, click `Download Proof Certificate (.json)` | S5 "Now for the…" | recorder | — | topbar shows `CERTIFIED_SAFE`, `afterTotal` equals `0`, redline cards visible, and certificate download triggered | 3 | 1 |
+| S6 | Sub-10ms Proof-Carrying /decide API | 22 | `/app?preset=deal-desk` `#panel-decide` (`Decision Playground (/decide)` tab) — evaluate counterexample deal via `Evaluate (/decide)`, inspect `Z3 VERIFIED` verdict, `<10ms` latency pill, `proof_hash` SHA-256, cited clauses, and click `Copy curl` | S6 "Certification activates a…" | recorder | — | `Z3 VERIFIED` pill visible, latency pill rendered, `proof_hash` non-empty, and `Copied curl` confirmed | 3 | 1 |
+| S7 | Parallel Raw-LLM vs. Z3 Ablation Bench | 24 | `/app?preset=deal-desk` `#panel-decide` — switch to `Raw-LLM vs. Z3 Ablation (/ablate)` tab, click `Run Raw-LLM vs. Z3 Ablation`, inspect Agreement, Avg Raw-LLM ms, Avg Z3 Engine ms, Avg Speedup tiles, and side-by-side case table | S7 "Our ablation bench…" | recorder | — | ablation summary tiles (`Agreement`, `Avg Speedup`) and multi-row comparison table visible | 3 | 1 |
+| S8 | AxiomForge — Try It Live | 8 | showCard outro (QR code + `https://github.com/Dotman-Bei/axiomforge` + `Zyrelyx Global AI Hackathon · Live: axiomforge.51-20-253-44.sslip.io`) | S8 "Test AxiomForge live…" | recorder | — | outro card visible with inline SVG QR code and repository URL | 1 | 1 |
 
 ## 4 — Narration script
 
-**S0** · words: 12 · planned: 5.0s @ ~2.4 w/s · tone: crisp executive hook · gloss: AxiomForge → AX-ee-um-forj; Z3 → zee-three
-1. AxiomForge compiles plain-English enterprise policies into Z3 proofs and sub-ten-millisecond verified decisions.
+**S0** · words: 10 · planned: 5.8s @ Kokoro 1.06x · tone: crisp executive hook · gloss: AxiomForge → AX-ee-um-forj; Z3 → zee-three
+1. AxiomForge compiles plain-English policies into Z3 proofs and verified APIs.
 
-**S1** · words: 43 · planned: 17.9s @ ~2.4 w/s · tone: authoritative problem framing · gloss: SaaS → sass; Z3 → zee-three
-1. Enterprise deal-desk, credit, and compliance policies hide contradictions and margin loopholes inside dense prose.
-2. Running raw language models directly over those documents compounds ambiguity with slow, unverified hallucinations.
-3. AxiomForge replaces prompt guessing with a neuro-symbolic policy compiler, formal Z3 prover, and zero-login console.
+**S1** · words: 33 · planned: 18.0s @ Kokoro 1.06x · tone: authoritative problem framing · gloss: Z3 → zee-three
+1. Enterprise deal-desk, credit, and data policies hide contradictions inside dense prose.
+2. Raw language models compound that ambiguity with slow, unverified hallucinations.
+3. AxiomForge pairs a multi-agent policy compiler with Microsoft Z3 and zero login.
 
-**S2** · words: 52 · planned: 21.7s @ ~2.4 w/s · tone: architectural precision · gloss: Policy IR → policy eye-are; SQLite WAL → sequel-lite wall; SSE → ess-ess-ee
-1. AxiomForge compiles English clauses into a declarative Pydantic Policy IR with zero exec or eval.
-2. Every transition commits an event-sourced SQLite WAL checkpoint before streaming Server-Sent Events.
-3. Four Z3 proofs inspect contradictions, coverage gaps, shadowed rules, and hard safety invariants.
-4. Let us launch the eighteen-clause SaaS Deal-Desk policy with zero login friction.
+**S2** · words: 36 · planned: 18.7s @ Kokoro 1.06x · tone: architectural precision · gloss: Policy IR → policy eye-are; SQLite WAL → sequel-lite wall; SaaS → sass
+1. Clauses compile into a declarative Pydantic Policy IR with zero exec or eval.
+2. Every step commits an SQLite WAL checkpoint and runs four Z3 proofs.
+3. Let us launch the eighteen-clause SaaS Deal-Desk preset in one click.
 
-**S3** · words: 57 · planned: 23.8s @ ~2.4 w/s · tone: live engineering walkthrough · gloss: ClauseExtractor → clause extractor; Groq → grok
-1. Inside the workbench, judges can force fresh runs or inject compiler and provider-timeout faults.
-2. We enable force-fresh and trigger a live multi-agent audit over all eighteen deal-desk clauses.
-3. ClauseExtractor aligns verbatim character spans while Formalizer validates the typed AST with compiler self-healing.
-4. If Gemini ever stalls, our circuit breaker fails over automatically to Groq without losing checkpoints.
+**S3** · words: 45 · planned: 22.5s @ Kokoro 1.06x · tone: live engineering walkthrough · gloss: ClauseExtractor → clause extractor; Groq → grok
+1. Judges can force fresh runs or inject compiler and provider-timeout faults.
+2. We enable force-fresh and run a live audit across eighteen clauses.
+3. ClauseExtractor aligns verbatim spans while Formalizer validates the AST with self-healing.
+4. If Gemini ever stalls, our circuit breaker fails over cleanly to Groq.
 
-**S4** · words: 56 · planned: 23.3s @ ~2.4 w/s · tone: forensic clarity · gloss: AdversarialVerifier → adversarial verifier; UNSAT → un-sat
-1. Within milliseconds, AdversarialVerifier runs Z3 over exact fixed-point decimals and flags the policy unsafe.
-2. Tracked UNSAT cores pinpoint the exact colliding English clauses directly inside the source document.
-3. Z3 also synthesizes concrete counterexample deals exposing uncovered loopholes and sixty-percent margin invariant breaches.
-4. With one click, we load a proved counterexample deal straight into the decision playground.
+**S4** · words: 45 · planned: 23.8s @ Kokoro 1.06x · tone: forensic clarity · gloss: AdversarialVerifier → adversarial verifier; UNSAT → un-sat
+1. AdversarialVerifier runs Z3 over exact fixed-point decimals and flags the policy unsafe.
+2. Tracked UNSAT cores highlight the exact colliding English clauses in place.
+3. Z3 also synthesizes concrete counterexample deals exposing loopholes and margin breaches.
+4. One click sends a proved counterexample straight to the decision API.
 
-**S5** · words: 72 · planned: 30.0s @ ~2.4 w/s · tone: high-conviction money shot · gloss: PolicyMediator → policy mediator; SHA-256 → shah two-fifty-six
+**S5** · words: 51 · planned: 25.3s @ Kokoro 1.06x · tone: high-conviction money shot · gloss: PolicyMediator → policy mediator
 1. Now for the money shot: we click Auto-Repair and Prove to launch PolicyMediator.
-2. The mediator synthesizes minimal clause redlines that modify priorities, close gaps, and prune dead rules.
-3. No policy can self-certify; Z3 re-verifies every candidate patch across all four proof classes.
-4. Only when contradictions, gaps, shadowed rules, and breaches all hit zero does version two certify safe.
-5. Compliance teams immediately download a signed JSON Formal Proof Certificate with SHA-256 IR provenance.
+2. It proposes minimal clause redlines that fix priorities, close gaps, and prune dead rules.
+3. Z3 re-verifies every candidate patch until all four defect counts reach zero.
+4. Version two certifies safe and mints a downloadable JSON Formal Proof Certificate.
 
-**S6** · words: 53 · planned: 22.1s @ ~2.4 w/s · tone: crisp runtime proof · gloss: REST → rest; curl → kurl
-1. Certification immediately activates a zero-LLM REST endpoint for production deal-desk and underwriting workflows.
-2. Evaluating our former loophole deal returns a deterministic verdict in under ten milliseconds.
-3. Each response carries an in-process Z3 point-model check, verbatim clause citations, and SHA-256 proof hash.
-4. Developers can copy the ready-to-run curl command straight into any enterprise microservice.
+**S6** · words: 37 · planned: 20.2s @ Kokoro 1.06x · tone: crisp runtime proof · gloss: REST → rest; SHA-256 → shah two-fifty-six; curl → kurl
+1. Certification activates a zero-LLM REST endpoint for production deal-desk workflows.
+2. Evaluating our former loophole deal returns a Z3-verified verdict in under ten milliseconds.
+3. Every response cites verbatim clauses, a SHA-256 proof hash, and a copyable curl command.
 
-**S7** · words: 56 · planned: 23.3s @ ~2.4 w/s · tone: empirical product takeaway · gloss: RealVal → real-val
-1. Finally, our live ablation bench pits an unverified raw language model against AxiomForge concurrently.
-2. Across adversarial boundary cases, raw prompting burns hundreds of milliseconds and risks boundary drift.
-3. AxiomForge delivers over one-hundred-times faster decisions with mathematical parity between Decimal and Z3 RealVal.
-4. Enterprises get LLM authoring speed at compile time and theorem-proved certainty on every transaction.
+**S7** · words: 41 · planned: 22.4s @ Kokoro 1.06x · tone: empirical product takeaway · gloss: LLM → el-el-em
+1. Our ablation bench tests an unverified raw LLM against AxiomForge concurrently.
+2. Raw prompting burns hundreds of milliseconds and risks boundary drift.
+3. AxiomForge runs over a hundred times faster with exact Decimal parity.
+4. Enterprises get LLM authoring speed with theorem-proved runtime certainty.
 
-**S8** · words: 19 · planned: 7.9s @ ~2.4 w/s · tone: confident close · gloss: AxiomForge → AX-ee-um-forj
-1. Try AxiomForge live today with zero login, or inspect the source repository.
-2. AxiomForge: enterprise policies that prove themselves safe.
+**S8** · words: 13 · planned: 7.3s @ Kokoro 1.06x · tone: confident close · gloss: AxiomForge → AX-ee-um-forj
+1. Test AxiomForge live today with zero login.
+2. Enterprise policies that prove themselves safe.
 
 ## 5 — Assembly plan
 
@@ -121,18 +118,19 @@ Export: 1080p h264, `exports/demo-final.mp4`. Mechanics: `references/demo-stack.
 
 | check | scene(s) | pass/fail | note |
 |---|---|---|---|
-| money shot visible | | | |
-| text legible at 1080p | | | |
-| captions present + synced | | | |
-| no capture yellow border | | | N/A unless a gfxcapture scene exists |
-| no secret / no address that shouldn't be on screen | | | |
-| per-scene duration within budget | | | |
-| total duration within ±10% | | | |
-| audio present, loudness sane | | | |
-| pointer visible at every click | | | |
-| title and captions clear of the product | | | |
-| narration matches the recorded result | | | |
-| page errors reviewed (each listed with a verdict) | | | |
+| money shot visible | S5 | pass | `06-s5-c.jpg` & `s5.png` clearly show `V2 · CERTIFIED_SAFE`, `11 -> 0` defects (`7 / 1` conflicts/breaches, `3` gaps resolved, `SAFE`), `C4 MODIFY` + `C18 ADD` redline diffs, and `Download Proof Certificate (.json)` |
+| text legible at 1080p | S0–S8 | pass | `1440×810` scaled into `1600×900` framed box renders crisp headings, monospace tables, SHA-256 proof hashes, and hero monolith across all 27 QC frames |
+| captions present + synced | S0–S8 | pass | All 28 sentence-timed captions verified in `exports/captions.en.srt` and QC frames (`01-s0-a.jpg`..`09-s8-b.jpg`) |
+| no capture yellow border | S0–S8 | pass | N/A — 100% headless Playwright `recorder` scenes (zero `gfxcapture` scenes) |
+| no secret / no address that shouldn't be on screen | S0–S8 | pass | Hard check passed across all 27 QC frames & 9 PNGs: BYOK drawer closed (`SERVER QUOTA`), zero API keys, zero `.env`, zero personal emails or tokens |
+| per-scene duration within budget | S0–S8 | pass (residual on S3, S5) | Narration predicted `179.4s` vs `180s` target; S0–S2, S4, S6–S8 match planned seconds within 1.5s; S3 (`33.0s`) and S5 (`54.4s`) include real 1.0x unedited live LLM completion time |
+| total duration within ±10% | S0–S8 | residual (`213.6s` = `3:33.6`) | Narration is `179.4s` (`-0.3%` vs `180s`); real 1.0x live LLM execution in S3/S5 brings total to `213.57s` (`+18.6%` vs `180s`, strictly inside Zyrelyx's mandatory `2:00–4:00` cap) |
+| audio present, loudness sane | S0–S8 | pass | `I = -14.7 LUFS`, `true peak = -0.8 dBFS` (`input_i = -25.91 LUFS`, `+1.8 dB` post-pass2 trim; 48 kHz AAC 160 kbps, within `-14 ± 1 LU`) |
+| pointer visible at every click | S1–S7 | pass | Blue-white `__demo_pointer` ring verified on tabs, toggles, `Audit Policy`, defects, `Auto-Repair & Prove`, `Copy curl`, and ablation table |
+| title and captions clear of the product | S0–S8 | pass | `framed` layout places scene title in top margin (`y=20`) and single-line captions in bottom margin (`MarginV=28`) completely clear of `1600×900` viewport |
+| narration matches the recorded result | S0–S8 | pass (residual notes on S4, S7) | S6 shows `2.84ms` (`<10ms` verified) & S7 shows `219.54x` avg speedup (`>100x` verified); residual: S4 clicks `Send to Decision API` mid-scene after `05-s4-a.jpg` shows highlighted clauses; S7 Case 2 shows sanitized raw-LLM Gemini 20-RPD `429` beside `2.66ms` Z3 `FINANCE_REVIEW` |
+| page errors reviewed (each listed with a verdict) | S0–S8 | pass | `pageErrors: []` (`0` uncaught browser exceptions in `demo/build/recording.json`) |
+| failed take | S3 (take 1) | logged (cut out) | `page.waitForFunction: Timeout 95000ms exceeded.` (cut out automatically by `compose.py`; Take 2 succeeded cleanly in `33.0s`) |
 
 ## 7 — Publish block
 
@@ -153,3 +151,11 @@ Export: 1080p h264, `exports/demo-final.mp4`. Mechanics: `references/demo-stack.
 | date | event | by |
 |---|---|---|
 | 2026-12-23 | scripted | demo-studio |
+| 2026-12-23 | approved | user |
+| 2026-12-23 | pre-flight verified | demo-studio |
+| 2026-12-23 | superseded-edit (tightened §4 narration from 420 to 311 words after measured Kokoro length gate so audio fits 180s target) | demo-studio |
+| 2026-12-23 | recorded (9/9 scenes) | demo-studio |
+| 2026-12-23 | narrated (kokoro-onnx full, af_heart) | demo-studio |
+| 2026-12-23 | assembled | demo-studio |
+| 2026-12-23 | finished (I=-14.7 LUFS) | demo-studio |
+| 2026-12-23 | QC passed [residuals: 213.6s (3:33.6) total inside 2:00-4:00 cap from real 1.0x LLM latency in S3/S5; S4 scrolls to Panel 05 mid-scene; S7 Case 2 raw-LLM shows sanitized Gemini 20-RPD 429 beside 2.66ms Z3 pass] | demo-studio |
