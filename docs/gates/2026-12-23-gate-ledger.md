@@ -1,10 +1,10 @@
 # Gate Ledger — AxiomForge (Zyrelyx Global AI Hackathon 2026)
 
 - **Campaign:** Zyrelyx Global AI Hackathon (`https://zyrelyx-global-ai-hackathon.devpost.com/`)
-- **Canonical Repo:** `Dotman-Bei/axiomforge` (`main` @ `3903a63`, visibility: `PUBLIC`)
+- **Canonical Repo:** `Dotman-Bei/axiomforge` (`main` @ `fc48270`, visibility: `PUBLIC`)
 - **Hard Deadline:** December 31, 2026 @ 4:15 PM GMT+1 (`15:15 UTC` / `10:15 AM EST`)
-- **Active Pass:** **Step 3b — Final Closing Pass** (Gates `5A`, `5B`, `5C`, `6`, `7`, `8` — server RPD/cache warm, `TBD-post-build:` resolution, VPS metadata privacy scrub, repo-public flip, Devpost draft & final submit)
-- **Completed Passes:** **Step 3a — Keys + Live Deploy** (`deploy-and-docs:5` live at `https://axiomforge.51-20-253-44.sslip.io`) & **Step 2.5 — Demo Studio** (`https://youtu.be/DMIvWty4GEY`, 2:58 Unlisted, verified logged-out)
+- **Active Pass:** **COMPLETE — SUBMITTED** (`https://devpost.com/software/axiomforge-b8d9vp`, `5/5 steps done`, `SUBMITTED` ~7d 19h ahead of deadline)
+- **Completed Passes:** **Step 3a** (Keys + Live Deploy `https://axiomforge.51-20-253-44.sslip.io`), **Step 2.5** (Unlisted YouTube Demo `https://youtu.be/DMIvWty4GEY`), and **Step 3b** (Gates `5A`–`8` complete & submitted)
 - **Created:** 2026-12-23 (session `3e94078a`; closing pass opened in session `30531795`)
 
 > **Standing Safety Invariants (Gate Concierge)**
@@ -53,8 +53,8 @@
 | **5B** | Resolve all remaining `TBD-post-build:` markers in `README.md` & `docs/gates/submission-draft.md` | **A** — Agent-runnable with per-gate consent | `3b (closing)` | `edit_file`: wire `https://youtu.be/DMIvWty4GEY`, `https://axiomforge.51-20-253-44.sslip.io`, and `docs/design/build/landing-desktop.png` into `README.md` (lines 8–10) and `docs/gates/submission-draft.md` (lines 15, 17, 23–24); verify zero remaining `TBD-post-build:` markers in both files; re-run `R5-agent-ai v1` README schema check via `run_command` (`PASS`); commit & push | None | Schema check must remain exact `PASS` for `R5-agent-ai v1` | `done` |
 | **5C** | Privacy scrub of non-secret internal VPS probe metadata in `docs/gates/2026-12-23-gate-ledger.md` (+ git history audit) | **A** — Agent-runnable with per-gate consent (working-tree edit + honest git-history report; **no history rewrite without separate approval**) | `3b (closing)` | `edit_file`: scrub unrelated host IP, internal SSH aliases/usernames, and co-hosted Nginx site name from `docs/gates/2026-12-23-gate-ledger.md` and `docs/guide/2026-12-22-zyrelyx-global-ai-hackathon-runsheet.md`, keeping public `https://axiomforge.51-20-253-44.sslip.io`; run `git log -S` check and report honestly whether prior commits still contain those strings so user can decide before Gate 6 | Decision on whether to rewrite git history (if prior commits retain scrubbed strings) before flipping repo Public | Scrubbing only HEAD leaves prior commits visible once Public; zero history rewrite performed without explicit user go-ahead | `done` |
 | **6** | Flip GitHub repo `Dotman-Bei/axiomforge` from `PRIVATE` to `PUBLIC` | **A** — Agent-runnable with **separate** per-gate consent | `3b (closing)` | `run_command`: (1) confirm `gh auth status` = `Dotman-Bei`; (2) confirm zero secrets / `storage-state*.json` in repo; (3) run `gh repo edit Dotman-Bei/axiomforge --visibility public --accept-visibility-change-consequences`; (4) verify `visibility: PUBLIC` plus logged-out HTTP 200 on `https://github.com/Dotman-Bei/axiomforge` and README rendering | Confirm ready after Gate 5C git-history check | Irreversible public exposure of repo and commit history | `done` |
-| **7** | Fill & SAVE Devpost submission **draft** (`zyrelyx-global-ai-hackathon.devpost.com`) — **NO final Submit** | **B** — Devpost login/identity check, possible CAPTCHA/OTP, file-picker/draft preview review | `3b (closing)` | `browser` subagent opens `https://zyrelyx-global-ai-hackathon.devpost.com/` -> verifies live signed-in Devpost identity (pause for user if logged out/CAPTCHA/OTP) -> populates Project Name, Tagline, Built With tags, Story/Write-up + third-party disclosures, Public Repo URL (`https://github.com/Dotman-Bei/axiomforge`), Live URL (`https://axiomforge.51-20-253-44.sslip.io`), Demo Video (`https://youtu.be/DMIvWty4GEY`), attaches `docs/design/build/landing-desktop.png` thumbnail/screenshot -> **saves draft only** (never clicks final Submit) | Sign into Devpost if logged out, pass any CAPTCHA/OTP, select `landing-desktop.png` in file picker + Step 4/5 required file upload, review saved draft preview | Strictly separated from Gate 8 final submit consent; never clicks Submit | `in_progress (draft 3/5 saved; awaiting Tier-B file uploads)` |
-| **8** | Final irreversible Devpost submission & eligibility attestation | **C** — Human-only final click & rules/student-eligibility attestation | `3b (closing)` | After Gate 7 saved draft review + **separate** explicit consent, user verifies eligibility (`Students only` sidebar vs `/rules` + excluded jurisdictions) and clicks final **Submit** directly in visible Devpost browser pane; `browser` subagent captures submission confirmation URL/screenshot evidence | Confirm eligibility (`Students only` + excluded jurisdictions), accept hackathon rules/IP license, click final **Submit** | Irreversible official hackathon submission before Dec 31, 2026 @ 4:15 PM GMT+1 | `pending` |
+| **7** | Fill & SAVE Devpost submission **draft** (`zyrelyx-global-ai-hackathon.devpost.com`) — **NO final Submit** | **B** — Devpost login/identity check, possible CAPTCHA/OTP, file-picker/draft preview review | `3b (closing)` | `browser` subagent opens `https://zyrelyx-global-ai-hackathon.devpost.com/` -> verifies live signed-in Devpost identity (pause for user if logged out/CAPTCHA/OTP) -> populates Project Name, Tagline, Built With tags, Story/Write-up + third-party disclosures, Public Repo URL (`https://github.com/Dotman-Bei/axiomforge`), Live URL (`https://axiomforge.51-20-253-44.sslip.io`), Demo Video (`https://youtu.be/DMIvWty4GEY`), attaches `docs/design/build/landing-desktop.png` thumbnail/screenshot -> **saves draft only** (never clicks final Submit) | Sign into Devpost if logged out, pass any CAPTCHA/OTP, select `landing-desktop.png` in file picker + Step 4/5 required file upload, review saved draft preview | Strictly separated from Gate 8 final submit consent; never clicks Submit | `done` |
+| **8** | Final irreversible Devpost submission & eligibility attestation | **C** — Human-only final click & rules/student-eligibility attestation | `3b (closing)` | After Gate 7 saved draft review + **separate** explicit consent, user verifies eligibility (`Students only` sidebar vs `/rules` + excluded jurisdictions) and clicks final **Submit** directly in visible Devpost browser pane; `browser` subagent captures submission confirmation URL/screenshot evidence | Confirm eligibility (`Students only` + excluded jurisdictions), accept hackathon rules/IP license, click final **Submit** | Irreversible official hackathon submission before Dec 31, 2026 @ 4:15 PM GMT+1 | `done` |
 
 ---
 
@@ -197,16 +197,25 @@
   - `GET https://api.github.com/repos/Dotman-Bei/axiomforge/readme` (`application/vnd.github.html+json`) -> **HTTP 200** (`https://axiomforge.51-20-253-44.sslip.io`: `True`, `https://youtu.be/DMIvWty4GEY`: `True`, `landing-desktop.png`: `True`, `TBD-post-build`: `False`)
   - `HEAD https://raw.githubusercontent.com/Dotman-Bei/axiomforge/main/docs/design/build/landing-desktop.png` -> **HTTP 200** (`image/png`, `910,735` bytes)
 
-### Gate 7 — Devpost Submission Draft Fill (`in_progress` — 2026-12-23)
+### Gate 7 — Devpost Submission Draft Fill (`done` — 2026-12-23)
 - **Verified Devpost Identity:** `Emmanuel Bamigboye` (`@Heisbei`, `https://devpost.com/Heisbei`) — confirmed registered for Zyrelyx Global AI Hackathon.
-- **Draft URLs (`DRAFT`, `3/5 steps done` — Final Submit NOT clicked):**
-  - Preview: `https://devpost.com/software/axiomforge-b8d9vp`
-  - Overview: `https://devpost.com/submit-to/32231-zyrelyx-global-ai-hackathon/manage/submissions/1363504-axiomforge/project-overview`
-  - Details: `https://devpost.com/submit-to/32231-zyrelyx-global-ai-hackathon/manage/submissions/1363504-axiomforge/project_details/edit`
-  - Additional Info: `https://devpost.com/submit-to/32231-zyrelyx-global-ai-hackathon/manage/submissions/1363504-axiomforge/additional-info/edit`
-  - Finalization: `https://devpost.com/submit-to/32231-zyrelyx-global-ai-hackathon/manage/submissions/1363504-axiomforge/finalization`
+- **Draft URLs (`3/5` agent-filled, `5/5` completed after Tier-B user file uploads):**
+  - Public Project Page: `https://devpost.com/software/axiomforge-b8d9vp`
+  - Manage Submissions: `https://devpost.com/submit-to/32231-zyrelyx-global-ai-hackathon/manage/submissions`
 - **Server-Persisted Fields Verified:** Project Name (`AxiomForge`), Tagline (`137` chars), Story Markdown (`5,599` chars incl. verbatim Third-Party Disclosures), `12/12` Built With tags (`python`, `fastapi`, `pydantic`, `z3-solver`, `sqlite`, `typescript`, `react`, `vite`, `docker`, `google-gemini`, `groq`, `server-sent-events`), both Try-It-Out links (`https://axiomforge.51-20-253-44.sslip.io` & `https://github.com/Dotman-Bei/axiomforge`), and Video Demo (`https://youtu.be/DMIvWty4GEY`).
-- **Remaining Tier-B User File-Picker Uploads (blocked in headless MCP file upload sandbox):**
-  1. **Project overview → Edit thumbnail** & **Project details → Image gallery:** select `docs/design/build/landing-desktop.png` (and optionally `docs/design/build/app-desktop.png`).
-  2. **Additional info (Step 4/5) → `* Upload a File` (required, 35 MB limit):** Devpost requires a file upload (e.g., clean source `.zip` or PDF) before `Save & continue`.
-- **Step 5/5 Finalization Inspected (Untouched / Unchecked):** Single required checkbox (`Official Rules` + `Devpost Terms of Service`) and `Submit project` button — strictly deferred to Gate 8 (Tier C human click).
+- **Tier-B User File-Picker Uploads Completed & Verified:**
+  1. Cover thumbnail (`landing-desktop.png` -> `333x222`, `complete: true`) and gallery screenshot (`543x573`, `alt="AxiomForge – screenshot 1"`, `complete: true`).
+  2. Step 4/5 (`Additional info`) required archive: `Current File: axiomforge-source.zip`.
+
+### Gate 8 — Final Devpost Submission Confirmation (`done` — 2026-12-23)
+- **Human-Only Execution (Tier C):** User directly verified eligibility, accepted Official Rules & Devpost Terms of Service, and clicked **`Submit project`** on Step 5/5 (`2026-12-23 ~20:53 GMT+1`, ~7d 19h ahead of the Dec 31, 2026 4:15 PM GMT+1 deadline).
+- **Read-Only Live Browser Verification (`browser` subagent, zero mutating clicks):**
+  - **Public Submission URL:** `https://devpost.com/software/axiomforge-b8d9vp` (`<title>AxiomForge | Devpost</title>`, `<h1>AxiomForge</h1>`)
+  - **Verbatim Confirmation Banner:** `Project submitted! Continue to edit your project until the hackathon deadline: December 31, 2026 at 10:15am EST.`
+  - **Manage Submissions Card Badge:** `SUBMITTED` (`5/5 steps done`; `Current File: axiomforge-source.zip`)
+  - **Hackathon Submission Badge (`#submissions`):** `SUBMITTED TO` -> `Zyrelyx Global AI Hackathon`
+  - **Rendered Media & Links Verified on Public Page:**
+    - Thumbnail (`333x222`, `complete: true`) & Gallery Image (`543x573`, `complete: true`)
+    - YouTube Embed (`786x556`): `https://www.youtube.com/embed/DMIvWty4GEY` (`AxiomForge — Neuro-Symbolic Policy Compiler & Z3 Verifier (Zyrelyx Global AI Hackathon)`)
+    - Try-It-Out Links (`2/2`): `https://axiomforge.51-20-253-44.sslip.io/` & `https://github.com/Dotman-Bei/axiomforge`
+    - Built With Tags (`12/12`): `docker`, `fastapi`, `google-gemini`, `groq`, `pydantic`, `python`, `react`, `server-sent-events`, `sqlite`, `typescript`, `vite`, `z3-solver`

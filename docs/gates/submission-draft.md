@@ -1,6 +1,7 @@
 # Devpost Submission Draft — Zyrelyx Global AI Hackathon
 
 - **Portal:** https://zyrelyx-global-ai-hackathon.devpost.com/
+- **Public Submission URL (SUBMITTED 2026-12-23):** https://devpost.com/software/axiomforge-b8d9vp
 - **Hard Deadline:** December 31, 2026 @ 4:15 PM GMT+1 (`15:15 UTC` / `10:15 AM EST`)
 - **Competition:** Single open-ended overall competition (`Machine Learning/AI`, `Open Ended`, `Web`)
 - **Prepared:** 2026-12-22 (pre-filled at Architect Stage 4; all post-build links resolved in Steps 2.5 & 3b)
@@ -23,8 +24,8 @@
 - [x] **Incognito Live-URL Verification:** Opened `https://axiomforge.51-20-253-44.sslip.io` in a fresh incognito/private browser window; confirmed `/` and `/app` render with **zero login wall**, **zero console/CORS errors**, and end-to-end Deal-Desk preset audit → Auto-Repair & Prove → `1.776 ms` `/decide` succeeded cleanly (`scripts/smoke_e2e.py --base-url https://axiomforge.51-20-253-44.sslip.io` passed with `"certified_safe": true`).
 - [x] **Repository Public & Working `README.md`:** Confirmed `https://github.com/Dotman-Bei/axiomforge` is **Public** (logged-out HTTP 200, `private: False`); `README.md` post-build links resolved, cover image HTTP 200, and complete third-party disclosures verified (`R5-agent-ai v1` schema `PASS`).
 - [x] **Demo Video Visibility & Length:** Confirm YouTube/Vimeo video is **Public** or **Unlisted** (not Private), duration strictly **2–4 minutes**, showing real live end-to-end execution (no mockups or fabricated traces). *(Verified 2026-12-23: `https://youtu.be/DMIvWty4GEY` — Unlisted, 2:58 / 178s, `playability: "OK"`, `isPrivate: false` logged-out)*
-- [ ] **Original Build Window:** Confirm all core application code, agent orchestration logic, Z3 compiler/verifier, and UI were written during Dec 1 – Dec 31, 2026.
-- [ ] **Eligibility Check:** Confirm student-status & jurisdiction eligibility (per Devpost Overview sidebar) or written organizer confirmation from `zyrelyx@gmail.com`.
+- [x] **Original Build Window:** Confirmed all core application code, agent orchestration logic, Z3 compiler/verifier, and UI were written during Dec 22–23, 2026 (strictly inside Dec 1 – Dec 31, 2026).
+- [x] **Eligibility & Final Submission (`Gate 8`):** Submitted by user (`@Heisbei`) on 2026-12-23 (`5/5 steps done`, `SUBMITTED TO Zyrelyx Global AI Hackathon`, `Current File: axiomforge-source.zip`, public page `https://devpost.com/software/axiomforge-b8d9vp`).
 
 ---
 
