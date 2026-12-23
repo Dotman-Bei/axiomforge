@@ -9,6 +9,8 @@ from axiomforge.api.db import AxiomDatabase
 def test_load_settings_reads_env_without_hardcoded_keys(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    monkeypatch.delenv("GROQ_MODEL", raising=False)
     monkeypatch.setenv("AXIOMFORGE_LLM_RATE_LIMIT_RPM", "15")
     monkeypatch.setenv("AXIOMFORGE_DECIDE_RATE_LIMIT_RPM", "200")
     monkeypatch.setenv("AXIOMFORGE_TRUST_PROXY", "true")
@@ -16,6 +18,10 @@ def test_load_settings_reads_env_without_hardcoded_keys(monkeypatch: pytest.Monk
     assert isinstance(s, Settings)
     assert s.gemini_api_key == ""
     assert s.groq_api_key == ""
+    assert s.gemini_model == "gemini-3.5-flash-lite"
+    assert s.groq_model == "openai/gpt-oss-120b"
+    assert Settings().gemini_model == "gemini-3.5-flash-lite"
+    assert Settings().groq_model == "openai/gpt-oss-120b"
     assert s.llm_rate_limit_rpm == 15
     assert s.decide_rate_limit_rpm == 200
     assert s.trust_proxy is True
@@ -68,7 +74,7 @@ def test_sqlite_wal_crud_cache_and_version_selection(tmp_path: Path) -> None:
         input_json="{}",
         output_json="{}",
         provider="gemini",
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         latency_ms=120.5,
         prompt_tokens=100,
         completion_tokens=80,

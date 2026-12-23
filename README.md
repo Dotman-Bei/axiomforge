@@ -50,7 +50,7 @@ AxiomForge executes an event-sourced 4-node DAG persisted in SQLite WAL (`polici
 4. **`PolicyMediator` (Z3-Gated Certification Loop, max 3 attempts):** Synthesizes minimal `PolicyIR` amendments and plain-English clause redline diffs (`modify`, `add`, `prune`). A version flips to `CERTIFIED_SAFE` and mints a downloadable `FormalProofCertificate` JSON **only** after Z3 independently proves all four defect counts equal `0`.
 
 ### Multi-Provider Routing & Fault Tolerance
-- Primary **Google Gemini Flash** (`gemini-2.5-flash`) with automatic circuit-breaker failover to **Groq** (`llama-3.3-70b-versatile`) — demonstrable live via the `inject_primary_timeout` switch.
+- Primary **Google Gemini Flash** (`gemini-3.5-flash-lite`) with automatic circuit-breaker failover to **Groq** (`openai/gpt-oss-120b`) — demonstrable live via the `inject_primary_timeout` switch.
 - Content-addressed audit caching (`llm_cache`) transparently reports `cache_hit`, `original_run_id`, and `original_created_at`, and is bypassed cleanly by `force_fresh`, fault-injection toggles, or BYOK headers.
 - Parallel Raw-LLM vs. Z3 ablation (`POST /api/v1/policies/{id}/ablate`) runs Raw-LLM trials concurrently via `asyncio.gather` against deterministic `<10ms` Z3 proof execution.
 
@@ -69,8 +69,8 @@ AxiomForge executes an event-sourced 4-node DAG persisted in SQLite WAL (`polici
 |---|---|---|
 | `GEMINI_API_KEY` | *(required for primary)* | Google Gemini API key for server-funded LLM runs |
 | `GROQ_API_KEY` | *(optional fallback)* | Groq API key for automatic circuit-breaker failover |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Primary Gemini model identifier |
-| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Secondary Groq model identifier |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Primary Gemini model identifier |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | Secondary Groq model identifier |
 | `AXIOMFORGE_DB_PATH` | `data/axiomforge.db` | SQLite WAL persistence file path |
 | `AXIOMFORGE_FRONTEND_DIST` | `frontend/dist` | Built single-origin SPA directory mounted by FastAPI |
 | `AXIOMFORGE_TRUST_PROXY` | `false` (`true` in Docker) | Trust `Fly-Client-IP` / `X-Forwarded-For` behind cloud reverse proxies |
@@ -99,7 +99,7 @@ Per Zyrelyx Global AI Hackathon rules, all third-party open-source packages, pub
 - **Microsoft Z3 Theorem Prover (`z3-solver`):** MIT-licensed SMT solver powering formal contradiction, UNSAT core, coverage-gap, shadowed-rule, invariant, and runtime point-model verification.
 - **Python Ecosystem:** `FastAPI` (MIT), `Pydantic` v2 (MIT), `uvicorn` (BSD-3-Clause), `httpx` (BSD-3-Clause), `pytest` & `pytest-asyncio` (MIT), Python 3.12 standard library (`sqlite3`, `decimal`, `asyncio`, `hashlib`).
 - **Frontend Ecosystem:** `React` 19 & `ReactDOM` (MIT), `TypeScript` 5.8 (Apache-2.0), `Vite` 6 & `@vitejs/plugin-react` (MIT), `Vitest` & `@testing-library/react` & `jsdom` (MIT), plus open fonts/design tokens recorded in `docs/design/frontend-reference.md`.
-- **Pre-Trained Foundation Models & Public APIs:** Google Gemini (`gemini-2.5-flash` via Google Generative Language API) and Groq-hosted Llama (`llama-3.3-70b-versatile` via Groq OpenAI-compatible API).
+- **Pre-Trained Foundation Models & Public APIs:** Google Gemini (`gemini-3.5-flash-lite` via Google Generative Language API) and Groq-hosted open-weight models (`openai/gpt-oss-120b` via Groq OpenAI-compatible API).
 - **Container Base Images:** Official Docker Hub `node:22-slim` and `python:3.12-slim`.
 
 ## Roadmap

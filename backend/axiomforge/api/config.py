@@ -10,8 +10,8 @@ from pathlib import Path
 class Settings:
     gemini_api_key: str = ""
     groq_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
-    groq_model: str = "llama-3.3-70b-versatile"
+    gemini_model: str = "gemini-3.5-flash-lite"
+    groq_model: str = "openai/gpt-oss-120b"
     db_path: Path = Path("data/axiomforge.db")
     frontend_dist: Path = Path("frontend/dist")
     trust_proxy: bool = False
@@ -40,8 +40,8 @@ def load_settings() -> Settings:
     return Settings(
         gemini_api_key=os.environ.get("GEMINI_API_KEY", "").strip(),
         groq_api_key=os.environ.get("GROQ_API_KEY", "").strip(),
-        gemini_model=os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash",
-        groq_model=os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile").strip() or "llama-3.3-70b-versatile",
+        gemini_model=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite",
+        groq_model=os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b").strip() or "openai/gpt-oss-120b",
         db_path=Path(os.environ.get("AXIOMFORGE_DB_PATH", "data/axiomforge.db")),
         frontend_dist=Path(os.environ.get("AXIOMFORGE_FRONTEND_DIST", "frontend/dist")),
         trust_proxy=_parse_bool(os.environ.get("AXIOMFORGE_TRUST_PROXY"), default=False),

@@ -46,7 +46,7 @@ AxiomForge is a **neuro-symbolic multi-agent policy compiler and proof-carrying 
 
 ### Technical Architecture & Production Guardrails
 - **Event-Sourced SQLite WAL State Machine:** Every agent transition commits typed checkpoints (`policies`, `policy_versions`, `runs`, `run_checkpoints`, `run_events`, `llm_cache`, `decision_audit_log`) before emitting `id: <seq>` SSE events supporting `Last-Event-ID` reconnect replay.
-- **Interactive Fault Tolerance & Multi-Provider Failover:** Primary **Google Gemini Flash** (`gemini-2.5-flash`) with sliding-window circuit-breaker failover to **Groq** (`llama-3.3-70b-versatile`), demonstrable live via interactive judge fault switches (`Inject Formalizer Fault` and `Inject Primary Timeout`).
+- **Interactive Fault Tolerance & Multi-Provider Failover:** Primary **Google Gemini Flash** (`gemini-3.5-flash-lite`) with sliding-window circuit-breaker failover to **Groq** (`openai/gpt-oss-120b`), demonstrable live via interactive judge fault switches (`Inject Formalizer Fault` and `Inject Primary Timeout`).
 - **Honest Caching, BYOK Hygiene & Split Rate Limits:** Content-addressed audit caching transparently surfaces `cache_hit`, `original_run_id`, and `original_created_at` alongside a `"Force Fresh LLM Run"` switch. Optional memory-only BYOK headers (`X-LLM-API-Key` / `X-LLM-Provider`) bypass shared cache and are scrubbed alongside upstream tokens from all checkpoints, SSE events, errors, and logs. Dual-bucket per-IP rate limiting protects server-funded LLM routes while keeping `<10ms` `/decide` highly responsive.
 - **Single-Origin Incognito Packaging:** Multi-stage Docker (`node:22-slim` → `python:3.12-slim`) mounts the Vite React SPA inside FastAPI on the same origin for zero CORS errors and zero login friction.
 
@@ -71,6 +71,6 @@ All third-party open-source packages, public APIs, pre-trained foundation models
 - **SMT Solver:** Microsoft Z3 Theorem Prover (`z3-solver`, MIT)
 - **Backend Libraries:** `FastAPI` (MIT), `Pydantic` v2 (MIT), `uvicorn` (BSD-3-Clause), `httpx` (BSD-3-Clause), `pytest` & `pytest-asyncio` (MIT), Python 3.12 standard library (`sqlite3`, `decimal`, `asyncio`, `hashlib`)
 - **Frontend Libraries:** `React` 19 & `ReactDOM` (MIT), `TypeScript` 5.8 (Apache-2.0), `Vite` 6 & `@vitejs/plugin-react` (MIT), `Vitest` & `@testing-library/react` & `jsdom` (MIT), plus open fonts/design tokens recorded in `docs/design/frontend-reference.md`
-- **Foundation Models & Public APIs:** Google Gemini (`gemini-2.5-flash` via Google Generative Language API) and Groq (`llama-3.3-70b-versatile` via Groq API)
+- **Foundation Models & Public APIs:** Google Gemini (`gemini-3.5-flash-lite` via Google Generative Language API) and Groq (`openai/gpt-oss-120b` via Groq API)
 - **Container Base Images:** Official Docker Hub `node:22-slim` and `python:3.12-slim`
 - **Note on Adaption Labs:** Not integrated into the runtime path (optional prize infrastructure sponsor only).
