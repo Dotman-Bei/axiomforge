@@ -34,8 +34,8 @@
 Launch **Step `3b` (`/gate-concierge`, `MODE: closing`)** in a fresh Antigravity session (`Gemini Neon (High)`, `top` / `high`) to execute Gates 5–8 with per-gate consent and close out the submission ~7 days ahead of deadline!
 
 ## Remaining Closing Checklist (`3b`)
-- Check `heisbei:~/axiomforge/.env` pins high-RPD `GEMINI_MODEL=gemini-3.5-flash-lite` + `GROQ_MODEL=openai/gpt-oss-120b` (not 20 RPD `gemini-3-flash-preview`) & warm the 3 preset caches.
-- Resolve `TBD-post-build:` markers in `README.md` (lines 8–10) and `docs/gates/submission-draft.md` (lines 15, 17, 23–24).
-- Scrub non-secret VPS metadata (`13.50.243.109`, `bei`, `convocation-poster`) from `docs/gates/2026-12-23-gate-ledger.md` (ask about clean git history before flipping public if desired).
-- Flip `Dotman-Bei/axiomforge` **Public** + verify logged-out repo & `README.md`.
-- Devpost **Fill & Save Draft** → review → **Final Submit** (+ student-eligibility attestation).
+- [x] Gate 5A: Live server `.env` pinned to high-RPD `GEMINI_MODEL=gemini-3.5-flash-lite` + `GROQ_MODEL=openai/gpt-oss-120b` & all 3 preset caches warmed (`cache_entries: 3`).
+- [x] Gate 5B: All `TBD-post-build:` markers resolved in `README.md` and `docs/gates/submission-draft.md` (`R5-agent-ai v1` schema `PASS`).
+- [x] Gate 5C: Non-secret internal VPS probe metadata scrubbed from `docs/gates/2026-12-23-gate-ledger.md` and this runsheet (git-history audit reported; awaiting user decision before Gate 6).
+- [ ] Gate 6: Flip `Dotman-Bei/axiomforge` **Public** + verify logged-out repo & `README.md`.
+- [ ] Gate 7–8: Devpost **Fill & Save Draft** → review → **Final Submit** (+ student-eligibility attestation).

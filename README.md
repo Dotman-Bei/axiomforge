@@ -5,9 +5,11 @@ Neuro-symbolic multi-agent policy compiler that proves contradictions and loopho
 
 ## Demo
 
-- **Walkthrough Video (2–4 min):** TBD-post-build:demo-video-url
-- **Live Deployment (Incognito-Ready, Zero Login Wall):** TBD-post-build:live-demo-url
-- **Visual Preview:** TBD-post-build:demo-screenshot
+- **Walkthrough Video (2–4 min):** [Watch on YouTube (2:58, Unlisted)](https://youtu.be/DMIvWty4GEY)
+- **Live Deployment (Incognito-Ready, Zero Login Wall):** https://axiomforge.51-20-253-44.sslip.io
+- **Visual Preview:** [`docs/design/build/landing-desktop.png`](docs/design/build/landing-desktop.png)
+
+![AxiomForge Desktop Preview](docs/design/build/landing-desktop.png)
 
 ## What it does
 
