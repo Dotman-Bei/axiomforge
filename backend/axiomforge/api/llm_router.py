@@ -1,6 +1,7 @@
 # backend/axiomforge/api/llm_router.py
 from __future__ import annotations
 
+import asyncio
 import json
 import re
 import time
@@ -53,7 +54,7 @@ class LLMProvider(Protocol):
         self,
         system_prompt: str,
         user_prompt: str,
-        timeout_s: float = 45.0,
+        timeout_s: float = 90.0,
     ) -> LLMResponse: ...
 
 
@@ -82,15 +83,21 @@ def _parse_json_object(raw_text: str) -> dict[str, Any]:
 class GeminiAdapter:
     provider_name = "gemini"
 
-    def __init__(self, api_key: str, model_name: str = "gemini-2.5-flash") -> None:
+    def __init__(
+        self,
+        api_key: str,
+        model_name: str = "gemini-3.5-flash-lite",
+        retry_backoff_s: float = 0.75,
+    ) -> None:
         self._api_key = api_key
         self.model_name = model_name
+        self._retry_backoff_s = retry_backoff_s
 
     async def complete_json(
         self,
         system_prompt: str,
         user_prompt: str,
-        timeout_s: float = 45.0,
+        timeout_s: float = 90.0,
     ) -> LLMResponse:
         t0 = time.perf_counter_ns()
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model_name}:generateContent"
@@ -98,25 +105,35 @@ class GeminiAdapter:
             "Content-Type": "application/json",
             "x-goog-api-key": self._api_key,
         }
+        generation_config: dict[str, Any] = {
+            "responseMimeType": "application/json",
+            "temperature": 0.1,
+        }
+        if self.model_name.startswith("gemini-3"):
+            generation_config["thinkingConfig"] = {"thinkingLevel": "MINIMAL"}
         body = {
             "systemInstruction": {"parts": [{"text": system_prompt}]},
             "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-            "generationConfig": {
-                "responseMimeType": "application/json",
-                "temperature": 0.1,
-            },
+            "generationConfig": generation_config,
         }
-        try:
-            async with httpx.AsyncClient(timeout=timeout_s) as client:
-                resp = await client.post(url, headers=headers, json=body)
-        except httpx.TimeoutException as exc:
-            raise ProviderTimeoutError(
-                sanitize_error_message(f"Gemini request timed out: {exc}", [self._api_key])
-            ) from exc
-        except httpx.HTTPError as exc:
-            raise ProviderCallError(
-                sanitize_error_message(f"Gemini network error: {exc}", [self._api_key])
-            ) from exc
+        resp: httpx.Response | None = None
+        async with httpx.AsyncClient(timeout=timeout_s) as client:
+            for attempt in range(2):
+                try:
+                    resp = await client.post(url, headers=headers, json=body)
+                except httpx.TimeoutException as exc:
+                    raise ProviderTimeoutError(
+                        sanitize_error_message(f"Gemini request timed out: {exc}", [self._api_key])
+                    ) from exc
+                except httpx.HTTPError as exc:
+                    raise ProviderCallError(
+                        sanitize_error_message(f"Gemini network error: {exc}", [self._api_key])
+                    ) from exc
+                if resp.status_code == 503 and attempt == 0:
+                    await asyncio.sleep(self._retry_backoff_s)
+                    continue
+                break
+        assert resp is not None
 
         if resp.status_code >= 400:
             raise ProviderCallError(
@@ -152,7 +169,7 @@ class GeminiAdapter:
 class GroqAdapter:
     provider_name = "groq"
 
-    def __init__(self, api_key: str, model_name: str = "llama-3.3-70b-versatile") -> None:
+    def __init__(self, api_key: str, model_name: str = "openai/gpt-oss-120b") -> None:
         self._api_key = api_key
         self.model_name = model_name
 
@@ -160,7 +177,7 @@ class GroqAdapter:
         self,
         system_prompt: str,
         user_prompt: str,
-        timeout_s: float = 45.0,
+        timeout_s: float = 90.0,
     ) -> LLMResponse:
         t0 = time.perf_counter_ns()
         url = "https://api.groq.com/openai/v1/chat/completions"
@@ -297,7 +314,7 @@ class LLMRouter:
         user_prompt: str,
         byok: ByokConfig | None = None,
         inject_primary_timeout: bool = False,
-        timeout_s: float = 45.0,
+        timeout_s: float = 90.0,
     ) -> LLMResponse:
         secrets = self._known_secrets(byok)
 
