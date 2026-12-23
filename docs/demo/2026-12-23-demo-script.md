@@ -70,39 +70,43 @@ Judge-tailored emphasis (McKinsey & AI Product Leaders — Carmen Ragg, Sai Sant
 2. Raw language models compound that ambiguity with slow, unverified hallucinations.
 3. AxiomForge pairs a multi-agent policy compiler with Microsoft Z3 and zero login.
 
-**S2** · words: 36 · planned: 18.7s @ Kokoro 1.06x · tone: architectural precision · gloss: Policy IR → policy eye-are; SQLite WAL → sequel-lite wall; SaaS → sass
+**S2** · words: 48 · planned: 20.0s @ Kokoro 1.0x · tone: architectural precision · gloss: Policy IR → policy eye-are; SQLite WAL → sequel-lite wall; UNSAT → un-sat; SaaS → sass
 1. Clauses compile into a declarative Pydantic Policy IR with zero exec or eval.
 2. Every step commits an SQLite WAL checkpoint and runs four Z3 proofs.
-3. Let us launch the eighteen-clause SaaS Deal-Desk preset in one click.
+3. The layered console previews UNSAT-core witnesses before we enter the live workbench.
+4. Let us launch the eighteen-clause SaaS Deal-Desk preset in one click.
 
-**S3** · words: 45 · planned: 22.5s @ Kokoro 1.06x · tone: live engineering walkthrough · gloss: ClauseExtractor → clause extractor; Groq → grok
+**S3** · words: 57 · planned: 25.5s @ Kokoro 1.0x · tone: live engineering walkthrough · gloss: ClauseExtractor → clause extractor; Groq → grok
 1. Judges can force fresh runs or inject compiler and provider-timeout faults.
 2. We enable force-fresh and run a live audit across eighteen clauses.
 3. ClauseExtractor aligns verbatim spans while Formalizer validates the AST with self-healing.
 4. If Gemini ever stalls, our circuit breaker fails over cleanly to Groq.
+5. All three checkpoints complete live, surfacing eleven proved defects in fifty-five milliseconds.
 
-**S4** · words: 45 · planned: 23.8s @ Kokoro 1.06x · tone: forensic clarity · gloss: AdversarialVerifier → adversarial verifier; UNSAT → un-sat
+**S4** · words: 45 · planned: 23.8s @ Kokoro 1.0x · tone: forensic clarity · gloss: AdversarialVerifier → adversarial verifier; UNSAT → un-sat
 1. AdversarialVerifier runs Z3 over exact fixed-point decimals and flags the policy unsafe.
 2. Tracked UNSAT cores highlight the exact colliding English clauses in place.
 3. Z3 also synthesizes concrete counterexample deals exposing loopholes and margin breaches.
 4. One click sends a proved counterexample straight to the decision API.
 
-**S5** · words: 51 · planned: 25.3s @ Kokoro 1.06x · tone: high-conviction money shot · gloss: PolicyMediator → policy mediator
+**S5** · words: 64 · planned: 28.8s @ Kokoro 1.0x · tone: high-conviction money shot · gloss: PolicyMediator → policy mediator
 1. Now for the money shot: we click Auto-Repair and Prove to launch PolicyMediator.
 2. It proposes minimal clause redlines that fix priorities, close gaps, and prune dead rules.
 3. Z3 re-verifies every candidate patch until all four defect counts reach zero.
 4. Version two certifies safe and mints a downloadable JSON Formal Proof Certificate.
+5. Eleven defects drop to zero through surgical margin-floor and catch-all redline diffs.
 
-**S6** · words: 37 · planned: 20.2s @ Kokoro 1.06x · tone: crisp runtime proof · gloss: REST → rest; SHA-256 → shah two-fifty-six; curl → kurl
+**S6** · words: 37 · planned: 20.2s @ Kokoro 1.0x · tone: crisp runtime proof · gloss: REST → rest; SHA-256 → shah two-fifty-six; curl → kurl
 1. Certification activates a zero-LLM REST endpoint for production deal-desk workflows.
 2. Evaluating our former loophole deal returns a Z3-verified verdict in under ten milliseconds.
 3. Every response cites verbatim clauses, a SHA-256 proof hash, and a copyable curl command.
 
-**S7** · words: 41 · planned: 22.4s @ Kokoro 1.06x · tone: empirical product takeaway · gloss: LLM → el-el-em
+**S7** · words: 53 · planned: 25.2s @ Kokoro 1.0x · tone: empirical product takeaway · gloss: LLM → el-el-em
 1. Our ablation bench tests an unverified raw LLM against AxiomForge concurrently.
 2. Raw prompting burns hundreds of milliseconds and risks boundary drift.
 3. AxiomForge runs over a hundred times faster with exact Decimal parity.
-4. Enterprises get LLM authoring speed with theorem-proved runtime certainty.
+4. Even when raw provider quotas throttle, Z3 verifies every case in three milliseconds.
+5. Enterprises get LLM authoring speed with theorem-proved runtime certainty.
 
 **S8** · words: 13 · planned: 7.3s @ Kokoro 1.06x · tone: confident close · gloss: AxiomForge → AX-ee-um-forj
 1. Test AxiomForge live today with zero login.
@@ -110,8 +114,8 @@ Judge-tailored emphasis (McKinsey & AI Product Leaders — Carmen Ragg, Sai Sant
 
 ## 5 — Assembly plan
 
-Order: S0 (title card) → S1 → S2 → S3 → S4 → S5 → S6 → S7 → S8 (outro card); cards are `showCard` rows in §3. Transitions: hard cuts.
-Captions: on, sentence-timed (`compose`), bottom frame margin below 1600×900 product box on `#0B0D12` background so neither scene titles nor captions ever overlap the UI. Music: off. Finish: `finish.py`, −14 LUFS.
+Order: S0 (title card) → S1 → S2 → S3 → S4 → S5 → S6 → S7 → S8 (outro card); cards are `showCard` rows in §3. Transitions: hard cuts. Speed-ramps: pure live-LLM waiting intervals in S3 (two ramps, both exactly 3.5×) and S5 (one ramp, exactly 4.5×) carry an on-screen top-right disclosure tag (`SPED UP DURING LIVE LLM WAIT`) while all clicks, SSE checkpoint transitions, and `<10ms` Z3 evaluations play at 1.0×.
+Captions: on, sentence-timed (`compose`), bottom frame margin below 1600×900 product box on `#0B0D12` background so neither scene titles, speed-ramp tags, nor captions ever overlap the UI. Music: off. Finish: `finish.py`, −14 LUFS.
 Export: 1080p h264, `exports/demo-final.mp4`. Mechanics: `references/demo-stack.md`.
 
 ## 6 — QC record
@@ -131,6 +135,14 @@ Export: 1080p h264, `exports/demo-final.mp4`. Mechanics: `references/demo-stack.
 | narration matches the recorded result | S0–S8 | pass (residual notes on S4, S7) | S6 shows `2.84ms` (`<10ms` verified) & S7 shows `219.54x` avg speedup (`>100x` verified); residual: S4 clicks `Send to Decision API` mid-scene after `05-s4-a.jpg` shows highlighted clauses; S7 Case 2 shows sanitized raw-LLM Gemini 20-RPD `429` beside `2.66ms` Z3 `FINANCE_REVIEW` |
 | page errors reviewed (each listed with a verdict) | S0–S8 | pass | `pageErrors: []` (`0` uncaught browser exceptions in `demo/build/recording.json`) |
 | failed take | S3 (take 1) | logged (cut out) | `page.waitForFunction: Timeout 95000ms exceeded.` (cut out automatically by `compose.py`; Take 2 succeeded cleanly in `33.0s`) |
+| re-render 2 — total duration | S0–S8 | pass | `177.83s` (`2:57.8`) — inside the requested ~2:55–3:10 band and the 2:00–4:00 mandatory window |
+| re-render 2 — silencedetect `-35dB` | S0–S8 | pass | `d=1.5s`: zero; `d=1.0s`: zero; `d=0.5s`: 8 intervals of `0.66–0.69s`, each exactly at a scene boundary (scene tail + next scene lead-in) |
+| re-render 2 — loudness | S0–S8 | pass | `I = -14.6 LUFS`, `true peak = -0.8 dBFS` |
+| re-render 2 — speed-ramps disclosed | S3, S5 | pass | S3: two ramps exactly 3.5x; S5: one ramp exactly 4.5x; each carries a top-right `SPED UP DURING LIVE LLM WAIT` tag (frames verified); real clicks, SSE checkpoint updates, and final completion at 1.0x |
+| re-render 2 — captions synced | S0–S8 | pass | `captions.en.srt` (32 cues) generated from the same trimmed per-sentence PCM timeline that is muxed into the video |
+| re-render 2 — S4 readability | S4 | pass | `05-s4-a/b.jpg`: UNSAFE scorecard (7/3/0/1) + highlighted verbatim clauses + counterexample JSON stay on screen through sentences 1–3; `Send to Decision API` click + scroll only on sentence 4 |
+| re-render 2 — no secrets | S0–S8 | pass | BYOK drawer closed (`SERVER QUOTA`), no keys/emails in any of the 27 re-extracted QC frames |
+| re-render 2 — defect fixed during QC | S7 | fixed | first re-render cloned an outro-card frame into S7's tail (recorder/video clock skew); fixed by ending each scene's real footage 0.4s early and holding the last real frame |
 
 ## 7 — Publish block
 
@@ -138,9 +150,9 @@ Export: 1080p h264, `exports/demo-final.mp4`. Mechanics: `references/demo-stack.
 |---|---|
 | Upload target + account | unlisted YouTube — user-verified session account (confirmed live at Stage 8) |
 | Title | AxiomForge — Neuro-Symbolic Policy Compiler & Z3 Verifier (Zyrelyx Global AI Hackathon) |
-| Description | AxiomForge compiles plain-English enterprise policies (SaaS deal-desk discounting, commercial credit underwriting, regulated data access) into a declarative Typed Policy IR (zero exec/eval), proves contradictions, coverage gaps, shadowed rules, and safety-invariant breaches in Microsoft Z3 SMT with minimal UNSAT cores and concrete counterexamples, negotiates verified clause redlines until CERTIFIED_SAFE, and serves a sub-10ms Proof-Carrying /decide REST API with a parallel Raw-LLM vs. Z3 Ablation Bench. Live deployment (zero login wall): https://axiomforge.51-20-253-44.sslip.io · Source repository: https://github.com/Dotman-Bei/axiomforge · Disclosures: Built-in synthetic enterprise policy presets (zero customer PII); synthetic voice narration via Kokoro ONNX (af_heart); 1.0x real-time live execution (no sped-up footage); music attribution: none (music off). |
+| Description | AxiomForge compiles plain-English enterprise policies (SaaS deal-desk discounting, commercial credit underwriting, regulated data access) into a declarative Typed Policy IR (zero exec/eval), proves contradictions, coverage gaps, shadowed rules, and safety-invariant breaches in Microsoft Z3 SMT with minimal UNSAT cores and concrete counterexamples, negotiates verified clause redlines until CERTIFIED_SAFE, and serves a sub-10ms Proof-Carrying /decide REST API with a parallel Raw-LLM vs. Z3 Ablation Bench. Live deployment (zero login wall): https://axiomforge.51-20-253-44.sslip.io · Source repository: https://github.com/Dotman-Bei/axiomforge · Disclosures: Built-in synthetic enterprise policy presets (zero customer PII); synthetic voice narration via Kokoro ONNX (af_heart); pure live-LLM waiting spinners accelerated 3.5x in S3 and 4.5x in S5 with on-screen corner badge (all clicks, checkpoint updates, and <10ms Z3 evaluations at 1.0x); music attribution: none (music off). |
 | Tags | AxiomForge, Zyrelyx Global AI Hackathon, neuro-symbolic AI, Z3 SMT solver, multi-agent orchestration, formal verification, enterprise AI governance, FastAPI, React |
-| Disclosures | Built-in synthetic enterprise policy presets (Enterprise SaaS Deal-Desk & Margin Governance Policy, 18 clauses, zero customer PII); synthetic voice: Kokoro ONNX (af_heart); sped-up footage: none (1.0x real-time live capture) |
+| Disclosures | Built-in synthetic enterprise policy presets (Enterprise SaaS Deal-Desk & Margin Governance Policy, 18 clauses, zero customer PII); synthetic voice: Kokoro ONNX (af_heart); sped-up footage: pure live-LLM waiting intervals accelerated 3.5x in S3 and 4.5x in S5 with on-screen disclosure tag (all UI interactions and <10ms Z3 evaluations at 1.0x) |
 | Visibility | unlisted |
 | URL | TBD |
 | Verified logged-out | TBD |
@@ -159,3 +171,7 @@ Export: 1080p h264, `exports/demo-final.mp4`. Mechanics: `references/demo-stack.
 | 2026-12-23 | assembled | demo-studio |
 | 2026-12-23 | finished (I=-14.7 LUFS) | demo-studio |
 | 2026-12-23 | QC passed [residuals: 213.6s (3:33.6) total inside 2:00-4:00 cap from real 1.0x LLM latency in S3/S5; S4 scrolls to Panel 05 mid-scene; S7 Case 2 raw-LLM shows sanitized Gemini 20-RPD 429 beside 2.66ms Z3 pass] | demo-studio |
+| 2026-12-23 | superseded-edit (watch-gate revision: added 4 bridging lines in S2/S3/S5/S7 and speed-ramped pure LLM wait intervals in S3 3.5x and S5 4.5x with on-screen corner tag to eliminate all silent gaps >= 1.5s) | demo-studio |
+| 2026-12-23 | assembled (retime_and_compose.py: real footage, honest speed-ramps, tightened pauses) | demo-studio |
+| 2026-12-23 | finished (I=-14.6 LUFS) | demo-studio |
+| 2026-12-23 | QC passed [re-render 2: 177.8s; zero silences >= 1.0s; 8 boundary pauses ~0.67s; S7 raw-LLM row still shows sanitized Gemini free-tier 429 beside Z3 pass] | demo-studio |

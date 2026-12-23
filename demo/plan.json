@@ -10,7 +10,7 @@
   "disclosures": [
     "Built-in synthetic enterprise policy presets (Enterprise SaaS Deal-Desk & Margin Governance Policy, 18 clauses, zero customer PII)",
     "synthetic voice: Kokoro ONNX (af_heart)",
-    "sped-up footage: none (1.0x real-time live capture)"
+    "sped-up footage: pure live-LLM waiting intervals accelerated 3.5x in S3 and 4.5x in S5 with on-screen disclosure tag (all UI interactions and <10ms Z3 evaluations at 1.0x)"
   ],
   "scenes": [
     {
@@ -41,6 +41,7 @@
       "sentences": [
         "Clauses compile into a declarative Pydantic Policy IR with zero exec or eval.",
         "Every step commits an SQLite WAL checkpoint and runs four Z3 proofs.",
+        "The layered console previews UNSAT-core witnesses before we enter the live workbench.",
         "Let us launch the eighteen-clause SaaS Deal-Desk preset in one click."
       ]
     },
@@ -53,7 +54,8 @@
         "Judges can force fresh runs or inject compiler and provider-timeout faults.",
         "We enable force-fresh and run a live audit across eighteen clauses.",
         "ClauseExtractor aligns verbatim spans while Formalizer validates the AST with self-healing.",
-        "If Gemini ever stalls, our circuit breaker fails over cleanly to Groq."
+        "If Gemini ever stalls, our circuit breaker fails over cleanly to Groq.",
+        "All three checkpoints complete live, surfacing eleven proved defects in fifty-five milliseconds."
       ]
     },
     {
@@ -77,7 +79,8 @@
         "Now for the money shot: we click Auto-Repair and Prove to launch PolicyMediator.",
         "It proposes minimal clause redlines that fix priorities, close gaps, and prune dead rules.",
         "Z3 re-verifies every candidate patch until all four defect counts reach zero.",
-        "Version two certifies safe and mints a downloadable JSON Formal Proof Certificate."
+        "Version two certifies safe and mints a downloadable JSON Formal Proof Certificate.",
+        "Eleven defects drop to zero through surgical margin-floor and catch-all redline diffs."
       ]
     },
     {
@@ -100,6 +103,7 @@
         "Our ablation bench tests an unverified raw LLM against AxiomForge concurrently.",
         "Raw prompting burns hundreds of milliseconds and risks boundary drift.",
         "AxiomForge runs over a hundred times faster with exact Decimal parity.",
+        "Even when raw provider quotas throttle, Z3 verifies every case in three milliseconds.",
         "Enterprises get LLM authoring speed with theorem-proved runtime certainty."
       ]
     },
@@ -114,5 +118,5 @@
       ]
     }
   ],
-  "generatedFrom": "docs/demo/2026-12-23-demo-script.md@sha256:779ec1cfb6ea050340790caec3187382a5d924b9b5af3485ef81713f05165476"
+  "generatedFrom": "docs/demo/2026-12-23-demo-script.md@sha256:1ef9655bdfc459c35f48af3a75165ee3bdd5f7e12d60d3af4eeaa2f9fa216c13"
 }
